@@ -12,5 +12,29 @@
     "ig_id": "18190896229423333",
     "ig_err": null,
     "status": "PASS"
+  },
+  {
+    "ts": "2026-12-22T19:59:26.316100+00:00",
+    "mode": "GOOGLE_DRIVE",
+    "source": "IMG_20261217_132650.jpg",
+    "score": 109.8,
+    "corner": "bottom_right",
+    "url": "https://raw.githubusercontent.com/officialsahil925-stack/drive-and-shine-autopublisher/main/published/ds_20261222_195923.jpg",
+    "http": 200,
+    "fb_id": null,
+    "fb_err": {
+      "message": "Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page.",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "A9ffp9-UJnqgcMF9nRCUVlb"
+    },
+    "ig_id": null,
+    "ig_err": {
+      "message": "Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page.",
+      "code": 190,
+      "type": "OAuthException",
+      "fbtrace_id": "A7PFLc2Y-rEvLdJIMiE0FuC"
+    },
+    "status": "FAIL"
   }
 ]
