@@ -1,4 +1,4 @@
-import argparse, json, os, sys, time
+import argparse, html, json, os, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 import gdown, requests
@@ -23,26 +23,45 @@ def save_history(items):
     Path("logs/publish_history.json").write_text(json.dumps(items, indent=2))
 
 def find_logo():
-    for f in sorted(Path("brand").iterdir()):
+    bp = Path("brand")
+    if not bp.exists():
+        return None
+    for f in sorted(bp.iterdir()):
         if f.suffix.lower() in EXTS:
             return f
     return None
 
+def list_drive_files():
+    pairs = []
+    try:
+        items = gdown.download_folder(url=DRIVE_URL, output="/tmp/drive_cache", quiet=True, skip_download=True) or []
+        for it in items:
+            fid = getattr(it, "id", None)
+            raw_p = getattr(it, "path", "") or getattr(it, "local_path", "")
+            if fid and raw_p:
+                pairs.append((fid, Path(raw_p).name))
+    except Exception as e:
+        print(f"DRIVE_GDOWN_WARN: {e}")
+    if not pairs:
+        try:
+            key = DRIVE_URL.rstrip("/").split("/")[-1].split("?")[0]
+            r = requests.get(f"https://drive.google.com/embeddedfolderview?id={key}#list", timeout=20)
+            if r.status_code == 200:
+                for fid, nm in re.findall(r'id="entry-([^"]+)".*?<div class="flip-entry-title">([^<]+)</div>', r.text, re.S):
+                    pairs.append((fid, html.unescape(nm).strip()))
+        except Exception as e:
+            print(f"DRIVE_HTML_WARN: {e}")
+    return pairs
+
 def fetch_from_drive(done):
     cache = Path("/tmp/drive_cache")
     cache.mkdir(parents=True, exist_ok=True)
-    try:
-        items = gdown.download_folder(url=DRIVE_URL, output=str(cache), quiet=True, remaining_ok=True, skip_download=True) or []
-    except Exception as e:
-        print(f"DRIVE_SCAN_WARN: {e}")
-        return [], 0
     cands = []
-    for it in items:
-        fid = getattr(it, "id", None)
-        raw_p = getattr(it, "path", "") or getattr(it, "local_path", "")
-        name = Path(raw_p).name
+    seen = set()
+    for fid, name in list_drive_files():
         low = name.lower()
-        if fid and Path(name).suffix.lower() in EXTS and name not in done and not low.startswith(("design", "logo", "file_")):
+        if fid not in seen and Path(name).suffix.lower() in EXTS and name not in done and not low.startswith(("design", "logo", "file_")):
+            seen.add(fid)
             cands.append((0 if name.startswith("IMG_") else 1, name, fid))
     cands.sort()
     downloaded = []
@@ -53,6 +72,13 @@ def fetch_from_drive(done):
                 gdown.download(id=fid, output=str(out_p), quiet=True)
             except Exception as e:
                 print(f"DRIVE_DL_WARN {name}: {e}")
+        if not out_p.exists() or out_p.stat().st_size < 20000:
+            try:
+                r = requests.get(f"https://drive.google.com/uc?export=download&id={fid}", allow_redirects=True, timeout=30)
+                if r.status_code == 200 and len(r.content) > 20000 and ("image" in r.headers.get("Content-Type", "").lower() or r.content[:2] == b"\xff\xd8" or r.content[:4] == b"\x89PNG"):
+                    out_p.write_bytes(r.content)
+            except Exception as e:
+                print(f"DRIVE_REQ_WARN {name}: {e}")
         if out_p.exists() and out_p.stat().st_size > 20000:
             downloaded.append(out_p)
     return downloaded, len(cands)
@@ -123,7 +149,7 @@ def prepare(dry_run):
         im = base.convert("RGB")
     Path("published").mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    out_name = "preview_test.jpg" if dry_run else f"ds_{ts}.jpg"
+    out_name = "preview_v2.jpg" if dry_run else f"ds_{ts}.jpg"
     im.save(Path("published") / out_name, "JPEG", quality=94, subsampling=0)
     meta = {"mode": mode, "source": src.name, "score": best_score, "top5": top5, "output": out_name, "caption": CAPTIONS[len(history) % len(CAPTIONS)], "remaining": max(0, total_avail - (0 if dry_run else 1)), "dry_run": dry_run}
     Path("pending_meta.json").write_text(json.dumps(meta))
