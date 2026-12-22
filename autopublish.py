@@ -1,10 +1,11 @@
 import argparse, json, os, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
-import requests
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
+import gdown, requests
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps, ImageStat
 
 REPO = "officialsahil925-stack/drive-and-shine-autopublisher"
+DRIVE_URL = "https://drive.google.com/drive/folders/1WN4bOPT_weupC-Cm8gGDmj56faKVHfKw"
 API = "https://graph.facebook.com/v21.0"
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 CAPTIONS = [
@@ -27,42 +28,106 @@ def find_logo():
             return f
     return None
 
+def fetch_from_drive(done):
+    cache = Path("/tmp/drive_cache")
+    cache.mkdir(parents=True, exist_ok=True)
+    try:
+        items = gdown.download_folder(url=DRIVE_URL, output=str(cache), quiet=True, remaining_ok=True, skip_download=True) or []
+    except Exception as e:
+        print(f"DRIVE_SCAN_WARN: {e}")
+        return [], 0
+    cands = []
+    for it in items:
+        fid = getattr(it, "id", None)
+        raw_p = getattr(it, "path", "") or getattr(it, "local_path", "")
+        name = Path(raw_p).name
+        low = name.lower()
+        if fid and Path(name).suffix.lower() in EXTS and name not in done and not low.startswith(("design", "logo", "file_")):
+            cands.append((0 if name.startswith("IMG_") else 1, name, fid))
+    cands.sort()
+    downloaded = []
+    for _, name, fid in cands[:12]:
+        out_p = cache / name
+        if not out_p.exists():
+            try:
+                gdown.download(id=fid, output=str(out_p), quiet=True)
+            except Exception as e:
+                print(f"DRIVE_DL_WARN {name}: {e}")
+        if out_p.exists() and out_p.stat().st_size > 20000:
+            downloaded.append(out_p)
+    return downloaded, len(cands)
+
+def score_photo(p):
+    try:
+        im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+        w, h = im.size
+        res_pts = (min(16.0, (w * h) / 1_000_000.0) / 16.0) * 40.0
+        orig_bonus = 20.0 if p.name.startswith("IMG_") else 0.0
+        low_pen = -20.0 if min(w, h) < 720 else 0.0
+        g = im.resize((640, max(1, int(640 * h / w)))).convert("L")
+        sharp_pts = min(30.0, ImageStat.Stat(g.filter(ImageFilter.FIND_EDGES)).stddev[0] * 0.85)
+        gloss_pts = min(20.0, ImageStat.Stat(g).stddev[0] * 0.35)
+        return round(res_pts + orig_bonus + low_pen + sharp_pts + gloss_pts, 1)
+    except Exception:
+        return -1.0
+
 def prepare(dry_run):
     history = load_history()
     done = {h.get("source") for h in history if h.get("status") == "PASS"}
-    queue = [f for f in sorted(Path("raw_queue").iterdir()) if f.suffix.lower() in EXTS and f.name not in done]
-    if not queue:
-        print("QUEUE_STATUS: EMPTY (0 remaining photos in raw_queue/)")
+    imgs, total_avail = fetch_from_drive(done)
+    mode = "GOOGLE_DRIVE"
+    if not imgs:
+        imgs = [f for f in sorted(Path("raw_queue").iterdir()) if f.suffix.lower() in EXTS and f.name not in done]
+        mode = "RAW_QUEUE_FALLBACK"
+        total_avail = len(imgs)
+    if not imgs:
+        print("QUEUE_STATUS: EMPTY (0 remaining unposted photos)")
         sys.exit(0)
-    src = queue[0]
+    ranked = sorted([(score_photo(f), f) for f in imgs], key=lambda x: x[0], reverse=True)
+    best_score, src = ranked[0]
+    top5 = [f"{f.name}({sc})" for sc, f in ranked[:5]]
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
     im = ImageOps.fit(im, (1080, 1350), Image.Resampling.LANCZOS)
     im = ImageEnhance.Contrast(im).enhance(1.12)
     im = ImageEnhance.Color(im).enhance(1.06)
-    im = ImageEnhance.Brightness(im).enhance(0.98)
-    im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=115, threshold=3))
+    im = ImageEnhance.Brightness(im).enhance(0.99)
+    im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=118, threshold=3))
     logo_path = find_logo()
     if logo_path:
         lg = Image.open(logo_path).convert("RGBA")
         orig_a = lg.split()[3]
-        lum_a = lg.convert("L").point(lambda v: 0 if v < 28 else (255 if v > 75 else int((v - 28) * 255 / 47)))
-        lg.putalpha(ImageChops.darker(orig_a, lum_a))
+        val = lg.convert("HSV").split()[2]
+        lum_a = val.point(lambda v: 0 if v < 24 else (255 if v > 64 else int((v - 24) * 255 / 40)))
+        alpha = ImageChops.darker(orig_a, lum_a)
+        rgb = ImageEnhance.Brightness(lg.convert("RGB")).enhance(1.25)
+        rgb = ImageEnhance.Color(rgb).enhance(1.22)
+        lg = rgb.convert("RGBA")
+        lg.putalpha(alpha)
         bbox = lg.getbbox()
         if bbox:
             lg = lg.crop(bbox)
-        w = 220
+        w = 340
         h = max(1, int(lg.height * (w / lg.width)))
         lg = lg.resize((w, h), Image.Resampling.LANCZOS)
         base = im.convert("RGBA")
-        base.alpha_composite(lg, (1080 - w - 40, 1350 - h - 40))
+        scrim = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(scrim)
+        dr.rounded_rectangle((18, 18, 38 + w + 24, 36 + h + 22), radius=28, fill=(5, 5, 8, 145))
+        scrim = scrim.filter(ImageFilter.GaussianBlur(22))
+        base = Image.alpha_composite(base, scrim)
+        sh = Image.new("RGBA", lg.size, (0, 0, 0, 220))
+        sh.putalpha(lg.split()[3])
+        sh = sh.filter(ImageFilter.GaussianBlur(4))
+        base.alpha_composite(sh, (40, 39))
+        base.alpha_composite(lg, (38, 36))
         im = base.convert("RGB")
     Path("published").mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     out_name = "preview_test.jpg" if dry_run else f"ds_{ts}.jpg"
     im.save(Path("published") / out_name, "JPEG", quality=94, subsampling=0)
-    meta = {"source": src.name, "output": out_name, "caption": CAPTIONS[len(history) % len(CAPTIONS)], "remaining": len(queue) - (0 if dry_run else 1), "dry_run": dry_run}
+    meta = {"mode": mode, "source": src.name, "score": best_score, "top5": top5, "output": out_name, "caption": CAPTIONS[len(history) % len(CAPTIONS)], "remaining": max(0, total_avail - (0 if dry_run else 1)), "dry_run": dry_run}
     Path("pending_meta.json").write_text(json.dumps(meta))
-    print(f"PREPARED: {src.name} -> published/{out_name} (logo={logo_path.name if logo_path else 'none'})")
+    print(f"PREPARED | MODE={mode} | PICK={src.name} (score={best_score}) | TOP5={top5}")
 
 def wait_http_200(url):
     for _ in range(12):
@@ -85,7 +150,7 @@ def publish():
     if m["dry_run"]:
         fb = requests.get(f"{API}/{page_id}", params={"fields": "id,name", "access_token": tok}, timeout=20).json()
         ig = requests.get(f"{API}/{ig_id}", params={"fields": "id,username", "access_token": tok}, timeout=20).json()
-        print(f"DRY_RUN REPORT | HTTP={code} | URL={url} | FB_AUTH={fb} | IG_AUTH={ig} | QUEUE_LEFT={m['remaining']}")
+        print(f"DRY_RUN REPORT | MODE={m['mode']} | PICK={m['source']} (score={m['score']}) | TOP5={m['top5']} | HTTP={code} | URL={url} | FB_AUTH={fb} | IG_AUTH={ig} | QUEUE_LEFT={m['remaining']}")
         if code != 200 or "error" in fb or "error" in ig:
             sys.exit(1)
         return
@@ -104,11 +169,11 @@ def publish():
         ig_p = requests.post(f"{API}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=30).json()
     fb_ok = "id" in fb_r
     ig_ok = "id" in ig_p
-    rec = {"ts": datetime.now(timezone.utc).isoformat(), "source": m["source"], "url": url, "http": code, "fb_id": fb_r.get("id"), "fb_err": fb_r.get("error"), "ig_id": ig_p.get("id"), "ig_err": ig_p.get("error") or ig_c.get("error"), "status": "PASS" if (fb_ok and ig_ok) else "FAIL"}
+    rec = {"ts": datetime.now(timezone.utc).isoformat(), "mode": m["mode"], "source": m["source"], "score": m["score"], "url": url, "http": code, "fb_id": fb_r.get("id"), "fb_err": fb_r.get("error"), "ig_id": ig_p.get("id"), "ig_err": ig_p.get("error") or ig_c.get("error"), "status": "PASS" if (fb_ok and ig_ok) else "FAIL"}
     hist = load_history()
     hist.append(rec)
     save_history(hist)
-    print(f"LIVE REPORT | SOURCE={m['source']} | HTTP={code} | FB={'PASS '+str(rec['fb_id']) if fb_ok else 'FAIL '+str(rec['fb_err'])} | IG={'PASS '+str(rec['ig_id']) if ig_ok else 'FAIL '+str(rec['ig_err'])} | QUEUE_LEFT={m['remaining']}")
+    print(f"LIVE REPORT | MODE={m['mode']} | SOURCE={m['source']} | HTTP={code} | FB={'PASS '+str(rec['fb_id']) if fb_ok else 'FAIL '+str(rec['fb_err'])} | IG={'PASS '+str(rec['ig_id']) if ig_ok else 'FAIL '+str(rec['ig_err'])} | QUEUE_LEFT={m['remaining']}")
     if not (fb_ok and ig_ok):
         sys.exit(1)
 
