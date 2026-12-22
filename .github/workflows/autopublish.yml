@@ -1,0 +1,47 @@
+name: Drive & Shine Cloud Autopublisher
+on:
+  schedule:
+    - cron: "30 13 * * 2,6"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (grade photo + test tokens, no live post)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow requests
+      - name: Stage 1 - Optical Grade & Official Logo
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python autopublish.py --stage prepare --dry-run
+          else
+            python autopublish.py --stage prepare
+          fi
+      - name: Push Processed Image to Public HTTPS
+        run: |
+          mkdir -p published logs
+          git config user.name "DriveShineBot"
+          git config user.email "officialdriveandshine@gmail.com"
+          git add published/
+          git diff --cached --quiet || (git commit -m "Publish processed detailing photo" && git push)
+      - name: Stage 2 - Verify HTTP 200 & Meta Graph Publish
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python autopublish.py --stage publish
+      - name: Save Publish History Log
+        if: always()
+        run: |
+          mkdir -p logs
+          git add logs/ || true
+          git diff --cached --quiet || (git commit -m "Update publish history log" && git push)
