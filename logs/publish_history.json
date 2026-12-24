@@ -36,5 +36,18 @@
       "fbtrace_id": "A7PFLc2Y-rEvLdJIMiE0FuC"
     },
     "status": "FAIL"
+  },
+  {
+    "ts": "2026-12-24T02:45:48.947847+00:00",
+    "mode": "AFTER_PHOTO",
+    "source": "IMG-20261217-WA0014.jpg",
+    "score": 98.9,
+    "corner": "top_left",
+    "http": 200,
+    "fb_id": "122116201905565431",
+    "fb_err": null,
+    "ig_id": "18110713232199312",
+    "ig_err": null,
+    "status": "PASS"
   }
 ]
