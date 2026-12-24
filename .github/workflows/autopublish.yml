@@ -1,47 +1,69 @@
 name: Drive & Shine Cloud Autopublisher
 on:
   schedule:
-    - cron: "30 13 * * 2,6"
+    - cron: "30 13 * * 2,4,6"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run only (grade photo + test tokens, no live post)"
+        description: "Dry run only (grade + verify, no live post)"
         type: boolean
         default: true
+      mode:
+        description: "Content mode"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - after_photo
+          - video_frame
+          - split
+          - reel
 permissions:
   contents: write
+concurrency:
+  group: ds-autopublish
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pillow requests gdown
-      - name: Stage 1 - Optical Grade & Official Logo
+      - name: Install Dependencies
         run: |
+          pip install --quiet pillow requests gdown
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Stage 1 - Vault Analysis, Edit & Logo
+        run: |
+          MODE="${{ inputs.mode || 'auto' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python autopublish.py --stage prepare --dry-run
+            python3 -u autopublish.py --stage prepare --dry-run --mode "$MODE"
           else
-            python autopublish.py --stage prepare
+            python3 -u autopublish.py --stage prepare --mode "$MODE"
           fi
-      - name: Push Processed Image to Public HTTPS
+      - name: Push Processed Asset to Public HTTPS
         run: |
           mkdir -p published logs
           git config user.name "DriveShineBot"
           git config user.email "officialdriveandshine@gmail.com"
-          git add published/
-          git diff --cached --quiet || (git commit -m "Publish processed detailing photo" && git push)
+          git add -A published/
+          git diff --cached --quiet || (git commit -m "Publish v4 detailing asset" && git pull --rebase origin main && git push origin main)
       - name: Stage 2 - Verify HTTP 200 & Meta Graph Publish
         env:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-        run: python autopublish.py --stage publish
-      - name: Save Publish History Log
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -u autopublish.py --stage publish
+      - name: Save Persistent History Log
         if: always()
         run: |
           mkdir -p logs
           git add logs/ || true
-          git diff --cached --quiet || (git commit -m "Update publish history log" && git push)
+          git diff --cached --quiet || (git commit -m "Update publish history memory" && git pull --rebase origin main && git push origin main)
