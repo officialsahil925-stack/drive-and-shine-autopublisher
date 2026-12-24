@@ -26,7 +26,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -34,11 +34,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install Dependencies
+      - name: Install Open-Source Media Stack
         run: |
-          pip install --quiet pillow requests gdown
+          pip install --quiet pillow requests gdown opencv-python-headless numpy
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - name: Stage 1 - Vault Analysis, Edit & Logo
+      - name: Stage 1 - Vault Analysis, OpenCV Grade & Brand Overlay
         run: |
           MODE="${{ inputs.mode || 'auto' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -52,7 +52,7 @@ jobs:
           git config user.name "DriveShineBot"
           git config user.email "officialdriveandshine@gmail.com"
           git add -A published/
-          git diff --cached --quiet || (git commit -m "Publish v4 detailing asset" && git pull --rebase origin main && git push origin main)
+          git diff --cached --quiet || (git commit -m "Publish v5 detailing asset" && git pull --rebase origin main && git push origin main)
       - name: Stage 2 - Verify HTTP 200 & Meta Graph Publish
         env:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
