@@ -1,0 +1,37 @@
+name: Drive & Shine GBP Rank Tracker
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ds-gbp-tracker
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Dependencies
+        run: pip install --quiet requests
+      - name: Run GBP Maps Rank Check
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -u gbp_tracker.py
+      - name: Save Rank History & Report
+        if: always()
+        run: |
+          mkdir -p state
+          git config user.name "DriveShineBot"
+          git config user.email "officialdriveandshine@gmail.com"
+          git add state/ || true
+          git diff --cached --quiet || (git commit -m "Update weekly GBP rank report" && git pull --rebase origin main && git push origin main)
