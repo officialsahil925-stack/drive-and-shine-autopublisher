@@ -62,5 +62,18 @@
     "ig_id": "17913566244602665",
     "ig_err": null,
     "status": "PASS"
+  },
+  {
+    "ts": "2026-12-26T18:18:49.690541+00:00",
+    "mode": "VIDEO_FRAME",
+    "source": "VID-20261219-WA0002.mp4",
+    "score": 32.9,
+    "corner": "bottom_right",
+    "http": 200,
+    "fb_id": "122117225523565431",
+    "fb_err": null,
+    "ig_id": "17939684808423017",
+    "ig_err": null,
+    "status": "PASS"
   }
 ]
