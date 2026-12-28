@@ -168,5 +168,178 @@
         "note": "Add keyword in GBP post/review reply + geo photo"
       }
     ]
+  },
+  {
+    "ts": "2026-12-28T11:58:54.072592+00:00",
+    "date_ist": "2026-12-28 17:28 IST",
+    "queries": 12,
+    "errors": 0,
+    "results": [
+      {
+        "keyword": "car polishing Balitikuri Howrah",
+        "area": "Balitikuri",
+        "rank": 4,
+        "delta": "-3",
+        "our_rating": 5,
+        "our_reviews": 1,
+        "top3": [
+          "Perfect Shine (4.9\u2605, 436)",
+          "THE DETAILING STATION (4.8\u2605, 93)",
+          "The Smiley Car's Car Polish & Car Cleaning (4.6\u2605, 94)"
+        ],
+        "note": "Close gap: target 2-3 keyword reviews + Q&A/update"
+      },
+      {
+        "keyword": "car detailing Balitikuri Howrah",
+        "area": "Balitikuri",
+        "rank": 1,
+        "delta": "0",
+        "our_rating": 5,
+        "our_reviews": 1,
+        "top3": [
+          "Drive & Shine (5\u2605, 1)"
+        ],
+        "note": "Defend Top 3: keep weekly GPS photo + review reply"
+      },
+      {
+        "keyword": "bike polishing Balitikuri Howrah",
+        "area": "Balitikuri",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "Perfect Shine (4.9\u2605, 436)",
+          "My Bike Spa (4.2\u2605, 102)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "car polishing Bankra Howrah",
+        "area": "Bankra",
+        "rank": 1,
+        "delta": "0",
+        "our_rating": 5,
+        "our_reviews": 1,
+        "top3": [
+          "Drive & Shine (5\u2605, 1)",
+          "GoMechanic - Car Detailing, Howrah (5\u2605, 8)",
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)"
+        ],
+        "note": "Defend Top 3: keep weekly GPS photo + review reply"
+      },
+      {
+        "keyword": "car rubbing polish Howrah",
+        "area": "Howrah",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)",
+          "THE DETAILING STATION (4.8\u2605, 93)",
+          "Perfect Shine (4.9\u2605, 436)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "car detailing Howrah",
+        "area": "Howrah",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "THE DETAILING STATION (4.8\u2605, 93)",
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)",
+          "Perfect Shine (4.9\u2605, 436)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "car interior cleaning Howrah",
+        "area": "Howrah",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "Perfect Shine (4.9\u2605, 436)",
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)",
+          "THE DETAILING STATION (4.8\u2605, 93)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "headlight restoration Howrah",
+        "area": "Howrah",
+        "rank": 20,
+        "delta": "-17",
+        "our_rating": 5,
+        "our_reviews": 1,
+        "top3": [
+          "Headlight Restoration Pro LLC (4.9\u2605, 154)",
+          "Simply Clear Headlight Restoration Mobile (5\u2605, 170)",
+          "Accurate Headlight Restoration, LLC (5\u2605, 308)"
+        ],
+        "note": "Build prominence: citations + local area mentions"
+      },
+      {
+        "keyword": "car scratch removal Howrah",
+        "area": "Howrah",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "Black Hills Paintless Dent Repair (5\u2605, 44)",
+          "Rapid City Paintless Dent Repair (5\u2605, 37)",
+          "Total PDR (5\u2605, 3)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "car detailing Santragachi Howrah",
+        "area": "Santragachi",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "THE DETAILING STATION (4.8\u2605, 93)",
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)",
+          "Sourav Car Wash (5\u2605, 17)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      },
+      {
+        "keyword": "car polishing Liluah Howrah",
+        "area": "Liluah",
+        "rank": 10,
+        "delta": "-2",
+        "our_rating": 5,
+        "our_reviews": 1,
+        "top3": [
+          "Motor matrix (4.9\u2605, 18)",
+          "KAAR WASH (Kamala Auto Assembly & Repairing) (4.8\u2605, 6)",
+          "Exclusive services (4.9\u2605, 16)"
+        ],
+        "note": "Close gap: target 2-3 keyword reviews + Q&A/update"
+      },
+      {
+        "keyword": "ceramic coating Howrah",
+        "area": "Howrah",
+        "rank": null,
+        "delta": "NF",
+        "our_rating": null,
+        "our_reviews": null,
+        "top3": [
+          "Detail 'N' Shine l Best Car Detailing & PPF, Premium Car Wash, Car Ceramic Coating (4.8\u2605, 51)",
+          "DURA COAT (5\u2605, 31)",
+          "Tuff Coat (India) (4.9\u2605, 12)"
+        ],
+        "note": "Add keyword in GBP post/review reply + geo photo"
+      }
+    ]
   }
 ]
