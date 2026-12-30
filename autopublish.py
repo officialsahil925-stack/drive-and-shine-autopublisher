@@ -38,49 +38,60 @@ VID_EXTS = {".mp4", ".mov", ".m4v"}
 BRAND_NAME = "Drive & Shine"
 BRAND_ADDR = "Sekh para, Balitikuri, Near HP Petrol Pump, Howrah 711403"
 BRAND_PHONE = "6292070697"
+BRAND_SITE = PAGES_BASE
 
-MONTAGE_SCENES = [
+# Crisp, ultra-minimalist agency editorial title cards (2-4 words max per cut)
+CINEMA_CUT_DECKS = [
     [
-        ("STAGE 01  |  SWIRL & OXIDATION REMOVAL", "Bosch Precision Machine Rubbing"),
-        ("STAGE 02  |  MIRROR GLOSS POLISHING", "Genuine 3M & Waxpol Grade Compounds"),
-        ("STAGE 03  |  DEEP SHOWROOM REFLECTION", "Clear-Coat Safe Detailing Finish"),
-        ("DRIVE & SHINE  |  BALITIKURI, HOWRAH", "Open Daily 9 AM - 8 PM  |  6292070697"),
+        ("PAINT CORRECTION", "Bosch Multi-Stage Rubbing"),
+        ("SWIRL-FREE CLARITY", "3M & Waxpol Grade Compounds"),
+        ("LIQUID MIRROR GLOSS", "Clear-Coat Safe Detailing"),
+        ("STUDIO LIGHTING PROOF", "Balitikuri, Howrah 711403"),
+        ("BOOK YOUR SLOT", "Call / WhatsApp 6292070697"),
     ],
     [
-        ("DULL PAINT TO LIQUID MIRROR", "Multi-Stage Paint Correction Studio"),
-        ("NO SHORTCUTS  |  REAL CLARITY", "Swirl Marks & Haze Safely Removed"),
-        ("CAR & BIKE DETAILING EXPERTS", "Balitikuri, Bankra, Santragachi & Howrah"),
-        ("BOOK YOUR INSPECTION TODAY", "Call / WhatsApp 6292070697"),
+        ("DULL TO MIRROR", "Precision Machine Polishing"),
+        ("DEEP GLOSS DEPTH", "Zero Shortcuts  |  Dry Detailing"),
+        ("CAR & BIKE STUDIO", "Bike Polishing From Rs. 399"),
+        ("HOWRAH DETAILING", "Balitikuri  |  Bankra  |  Santragachi"),
+        ("DRIVE & SHINE", "Open Daily 9 AM - 8 PM"),
+    ],
+    [
+        ("REAL REFLECTION", "Not Temporary Roadside Wax"),
+        ("MICRO-SCRATCH GONE", "Factory Clear Coat Protected"),
+        ("9H CERAMIC READY", "Rubbing  |  Interior  |  Headlights"),
+        ("NEAR HP PETROL PUMP", "Sekh para, Balitikuri, Howrah"),
+        ("WHATSAPP 6292070697", "2-Min Free Paint Inspection"),
     ],
 ]
 
-# Alternating Indian English (en-IN) & Natural Hindi/Hinglish (hi-IN) Product/Service Explainers
+# Tight 18-24s Explainer scripts (proper Devanagari for hi-IN, crisp en-IN for English)
 EXPLAINER_SCRIPTS = [
     {
         "id": "EXP_EN_RUBBING",
         "lang": "en-IN",
         "voice": "en-IN-PrabhatNeural",
-        "rate": "+4%",
+        "rate": "+8%",
         "beats": [
             (
-                "WHY ROADSIDE WAX FADES IN 7 DAYS",
-                "Temporary shine only hides swirl marks",
-                "Does your car lose its shine just days after a regular polish? Roadside wax only fills scratches temporarily.",
+                "WHY WAX FADES FAST",
+                "Temporary shine only hides swirls",
+                "Roadside wax only hides scratches for a week.",
             ),
             (
-                "MULTI-STAGE BOSCH MACHINE CORRECTION",
-                "Genuine 3M & Waxpol grade compounds",
-                "At Drive and Shine in Balitikuri, Howrah, we use multi-stage Bosch machine rubbing with genuine 3M and Waxpol grade compounds.",
+                "BOSCH MULTI-STAGE RUBBING",
+                "3M & Waxpol grade compounds",
+                "At Drive and Shine Balitikuri, Bosch machine rubbing levels swirls safely.",
             ),
             (
-                "TRUE CLEAR-COAT SAFE MIRROR GLOSS",
-                "Swirl marks and oxidation permanently leveled",
-                "We safely remove oxidation, haze, and fine scratches while protecting your factory clear coat for a true mirror reflection.",
+                "TRUE MIRROR GLOSS",
+                "Factory clear coat protected",
+                "Your original paint stays safe with deep showroom reflection.",
             ),
             (
-                "VISIT DRIVE & SHINE, BALITIKURI",
-                "Near HP Petrol Pump  |  Call 6292070697",
-                "Bring your car or bike to Sekh para, near HP Petrol Pump, Balitikuri. Call or WhatsApp 6292070697 to book your inspection.",
+                "BOOK IN BALITIKURI",
+                "Call / WhatsApp 6292070697",
+                "Visit near HP Petrol Pump, Balitikuri. Call 6292070697.",
             ),
         ],
     },
@@ -88,27 +99,27 @@ EXPLAINER_SCRIPTS = [
         "id": "EXP_HI_BIKE399",
         "lang": "hi-IN",
         "voice": "hi-IN-MadhurNeural",
-        "rate": "+4%",
+        "rate": "+6%",
         "beats": [
             (
-                "BIKE POLISHING STARTING AT RS. 399",
+                "BIKE POLISHING RS. 399",
                 "Balitikuri, Howrah  |  Drive & Shine",
-                "Kya aapki bike ka tank aur body dhoop aur dhool se dull pad gaya hai? Ab showroom gloss paayein sirf 399 rupaye se shuru.",
+                "बाइक की चमक धूप और धूल से फीकी पड़ गई है?",
             ),
             (
-                "BOSCH MACHINE & 3M WAXPOL GRADE",
-                "Zero shortcuts, clear-coat safe finish",
-                "Drive and Shine Balitikuri mein hum Bosch machine aur genuine 3M aur Waxpol grade compounds se swirl marks aur halke scratches safely remove karte hain.",
+                "BOSCH MACHINE & 3M GRADE",
+                "Swirl marks safely removed",
+                "ड्राइव एंड शाइन बालिटिकुरी में बॉश मशीन से सुरक्षित पॉलिशिंग होती है।",
             ),
             (
-                "MIRROR REFLECTION THAT LASTS",
-                "Serving Balitikuri, Bankra & Santragachi",
-                "Result milta hai deep mirror gloss jo normal polish ki tarah ek hafte mein utarta nahi, balki aapki bike ko brand new look deta hai.",
+                "LASTING MIRROR GLOSS",
+                "Starting at Rs. 399 only",
+                "सिर्फ तीन सौ निन्यानवे रुपये से पाएं असली शोरूम जैसी चमक।",
             ),
             (
                 "BOOK YOUR SLOT TODAY",
-                "Call / WhatsApp: 6292070697",
-                "Aaj hi aayein Sekh para, near HP Petrol Pump, Balitikuri, Howrah. Slot book karne ke liye WhatsApp ya call karein 6292070697 par.",
+                "Call / WhatsApp 6292070697",
+                "आज ही कॉल या व्हाट्सएप करें 6292070697 पर।",
             ),
         ],
     },
@@ -116,27 +127,27 @@ EXPLAINER_SCRIPTS = [
         "id": "EXP_EN_CERAMIC",
         "lang": "en-IN",
         "voice": "en-IN-PrabhatNeural",
-        "rate": "+4%",
+        "rate": "+8%",
         "beats": [
             (
-                "PROTECT YOUR PAINT BEFORE IT FADES",
-                "9H Ceramic & Graphene Coating Studio",
-                "Harsh sunlight, hard water spots, and daily dust slowly eat into your car paint every single week.",
+                "SHIELD YOUR CAR PAINT",
+                "UV, dust & water spot defense",
+                "Daily sun and dust slowly dull your car paint.",
             ),
             (
-                "9H CERAMIC & GRAPHENE SHIELD",
-                "Deep hydrophobic mirror-gloss barrier",
-                "Our 9H Ceramic and Graphene coatings bond tightly to your clear coat after full paint prep, creating a slick hydrophobic barrier.",
+                "9H CERAMIC & GRAPHENE",
+                "Hydrophobic showroom finish",
+                "Our 9H ceramic and graphene coating locks in deep gloss.",
             ),
             (
-                "EFFORTLESS CLEANING & UV DEFENSE",
-                "Transparent INR quotes in Howrah",
-                "Water beads right off, mud washes away effortlessly, and your paint holds a rich showroom gloss month after month.",
+                "TRANSPARENT HOWRAH QUOTES",
+                "Balitikuri, Bankra & Santragachi",
+                "Get a clear quote after a quick two minute inspection.",
             ),
             (
-                "BOOK A FREE PAINT INSPECTION",
-                "Drive & Shine  |  Call 6292070697",
-                "Serving Balitikuri, Santragachi, Liluah, and Howrah. WhatsApp 6292070697 for a transparent quote on your exact car model.",
+                "DRIVE & SHINE STUDIO",
+                "Call / WhatsApp 6292070697",
+                "WhatsApp 6292070697 to book at Balitikuri, Howrah.",
             ),
         ],
     },
@@ -144,83 +155,27 @@ EXPLAINER_SCRIPTS = [
         "id": "EXP_HI_INTERIOR",
         "lang": "hi-IN",
         "voice": "hi-IN-MadhurNeural",
-        "rate": "+4%",
+        "rate": "+6%",
         "beats": [
             (
                 "CAR INTERIOR DEEP CLEANING",
-                "Cabin dust, stains & odour removal",
-                "Bahar se gaadi chamak rahi ho, par andar seats, carpet aur dashboard par dhool aur daag ho toh drive ka maza khatam ho jaata hai.",
+                "Seats, roof, carpet & dashboard",
+                "गाड़ी के अंदर धूल और दाग से ड्राइव का मजा खराब होता है।",
             ),
             (
-                "COMPLETE CABIN DETAILING PROCESS",
-                "Deep vacuum, seats, roof & dashboard",
-                "Drive and Shine Balitikuri mein hum deep vacuum extraction, seat aur carpet detailing, aur dashboard conditioning karte hain bilkul fresh finish ke saath.",
+                "DEEP VACUUM DETAILING",
+                "Zero greasy oil finish",
+                "हम डीप वैक्यूम और सुरक्षित केबिन क्लीनिंग से नई जैसी फ्रेशनेस देते हैं।",
             ),
             (
-                "HYGIENIC, NON-GREASY SHOWROOM FEEL",
-                "Balitikuri, Bankra, Liluah & Howrah",
-                "Koi chip-chipa oil polish nahi — sirf clean matte luxury cabin look jo aapki family aur daily drives ko comfortable banata hai.",
+                "CLEAN MATTE LUXURY FEEL",
+                "Balitikuri, Liluah & Howrah",
+                "बिना चिपचिपे पॉलिश के, साफ और हाइजीनिक शोरूम फिनिश।",
             ),
             (
-                "OPEN DAILY 9 AM TO 8 PM",
-                "WhatsApp / Call: 6292070697",
-                "Aaj hi appointment book karein Drive and Shine, near HP Petrol Pump, Balitikuri. Number hai 6292070697.",
-            ),
-        ],
-    },
-    {
-        "id": "EXP_EN_HEADLIGHT",
-        "lang": "en-IN",
-        "voice": "en-IN-PrabhatNeural",
-        "rate": "+4%",
-        "beats": [
-            (
-                "YELLOW FOGGY HEADLIGHTS? FIX THEM",
-                "Headlight Restoration  |  Howrah",
-                "Cloudy, yellow headlights cut down your night visibility and make even a well-maintained car look years older.",
-            ),
-            (
-                "MULTI-STAGE RESTORATION, NOT REPLACEMENT",
-                "Save thousands with crystal clarity",
-                "Before spending thousands on brand-new assemblies, our multi-stage sanding and machine polishing restores crystal-clear lens transparency.",
-            ),
-            (
-                "SHARPER NIGHT BEAM & FRESH LOOK",
-                "Fast turnaround at Balitikuri studio",
-                "Get brighter road illumination, safer highway drives, and an instant front-end refresh in one quick visit.",
-            ),
-            (
-                "DRIVE & SHINE, BALITIKURI",
+                "OPEN DAILY 9 AM - 8 PM",
                 "Call / WhatsApp 6292070697",
-                "Visit us at Sekh para, near HP Petrol Pump, Balitikuri, Howrah. Call or WhatsApp 6292070697 today.",
-            ),
-        ],
-    },
-    {
-        "id": "EXP_HI_SCRATCH",
-        "lang": "hi-IN",
-        "voice": "hi-IN-MadhurNeural",
-        "rate": "+4%",
-        "beats": [
-            (
-                "CAR SCRATCH REMOVAL WITHOUT REPAINTING",
-                "Save original factory paint",
-                "Gaadi par light scratches ya parking scuffs aate hi log seedha repaint karwa lete hain, jisse original factory paint aur resale value gir jaati hai.",
-            ),
-            (
-                "SAFE MACHINE RUBBING & PAINT CORRECTION",
-                "Bosch tools + 3M & Waxpol grade",
-                "Drive and Shine Balitikuri mein hum pehle clear coat inspect karte hain, phir controlled Bosch machine rubbing se scratches aur swirl marks safely blend karte hain.",
-            ),
-            (
-                "ORIGINAL PAINT INTACT, MIRROR SHINE BACK",
-                "Trusted across Howrah & Santragachi",
-                "Original factory paint bacha rehta hai aur poori gaadi mein deep liquid gloss wapas aa jaata hai.",
-            ),
-            (
-                "GET A 2-MINUTE INSPECTION QUOTE",
-                "Call / WhatsApp: 6292070697",
-                "Apni gaadi lekar aayein Drive and Shine, near HP Petrol Pump, Balitikuri, Howrah. Call ya WhatsApp karein 6292070697.",
+                "स्लॉट बुक करने के लिए कॉल करें 6292070697 पर।",
             ),
         ],
     },
@@ -232,21 +187,22 @@ CAPTIONS = [
         "Multi-stage Bosch machine rubbing and genuine 3M & Waxpol grade compounds "
         "safely remove swirl marks and oxidation while preserving your clear coat. "
         "Serving Balitikuri, Bankra, Santragachi & Howrah. Open Mon-Sun 9 AM - 8 PM. "
-        "Call/WhatsApp 6292070697 | https://wa.me/916292070697 "
+        "Instant INR Quote: https://officialsahil925-stack.github.io/drive-and-shine-autopublisher/ | "
+        "WhatsApp 6292070697 "
         "#CarPolishingHowrah #Balitikuri #CarDetailingHowrah #PaintCorrection #DriveAndShine"
     ),
     (
         "Showroom reflection under studio lighting at Drive & Shine, Sekh para, "
         "Near HP Petrol Pump, Balitikuri. Precision car rubbing, machine polishing, "
         "interior deep cleaning, headlight restoration, ceramic & PPF protection "
-        "with transparent INR quotes. WhatsApp 6292070697 | https://wa.me/916292070697 "
+        "with transparent INR quotes. Book: https://wa.me/916292070697 "
         "#CarRubbingHowrah #Santragachi #Bankra #HowrahCars #DriveAndShine"
     ),
     (
         "Dull paint and fine scratches restored safely before you consider repainting. "
         "Visit Drive & Shine in Balitikuri, Howrah for mirror-finish car & bike polishing "
         "starting at Rs. 399 for bikes, interior vacuum detailing, and 9H ceramic protection. "
-        "Book your inspection: 6292070697 "
+        "Call/WhatsApp 6292070697 "
         "#BikePolishingHowrah #InteriorCleaningHowrah #Liluah #Shibpur #DriveAndShineHowrah"
     ),
 ]
@@ -463,22 +419,24 @@ def score_video_candidate(vid_path):
     size_mb = vid_path.stat().st_size / 1_000_000.0
     res_pts = min(40.0, ((w * h) / 1_000_000.0) * 20.0)
     size_pts = min(30.0, size_mb * 4.0)
-    dur_pts = 20.0 if 5.5 <= dur <= 45.0 else 10.0
+    dur_pts = 20.0 if 5.0 <= dur <= 45.0 else 10.0
     orient_pts = 10.0 if h >= w else 5.0
     return round(res_pts + size_pts + dur_pts + orient_pts, 1), dur, w, h
 
 
-def find_sharp_segment(vid_path, target_dur=6.0):
+def find_sharp_segment(vid_path, target_dur=3.4, prefer_late=False):
     dur, _, _, _, _ = probe_video(vid_path)
-    if dur <= target_dur + 0.5:
-        return 0.0, round(max(3.2, dur), 2)
+    safe_dur = max(2.6, min(target_dur, dur - 0.15))
+    if dur <= safe_dur + 0.4:
+        return 0.0, round(safe_dur, 2)
     samples = []
     fdir = Path("/tmp/seg_frames")
     fdir.mkdir(parents=True, exist_ok=True)
     steps = 8
+    lo_f, hi_f = (0.48, 0.86) if prefer_late else (0.08, 0.72)
     for i in range(steps):
-        ts = dur * (0.08 + 0.80 * (i / float(steps - 1)))
-        fp = fdir / f"{vid_path.stem}_s{i}.jpg"
+        ts = dur * (lo_f + (hi_f - lo_f) * (i / float(steps - 1)))
+        fp = fdir / f"{vid_path.stem}_{'L' if prefer_late else 'E'}_{i}.jpg"
         subprocess.run(
             [
                 "ffmpeg",
@@ -504,10 +462,11 @@ def find_sharp_segment(vid_path, target_dur=6.0):
                 sc = lap if 20 < luma < 238 else 0.0
                 samples.append((ts, sc))
     if not samples:
-        return 0.0, round(min(dur, target_dur), 2)
+        start_ts = max(0.0, dur - safe_dur - 0.2) if prefer_late else 0.0
+        return round(start_ts, 2), round(safe_dur, 2)
     best_ts = max(samples, key=lambda x: x[1])[0]
-    start_ts = max(0.0, min(dur - target_dur, best_ts - (target_dur * 0.4)))
-    return round(start_ts, 2), round(min(target_dur, dur - start_ts), 2)
+    start_ts = max(0.0, min(dur - safe_dur - 0.15, best_ts - (safe_dur * 0.4)))
+    return round(start_ts, 2), round(safe_dur, 2)
 
 
 def extract_best_frame(vid_path):
@@ -683,15 +642,15 @@ def wrap_text(draw, text, font, max_w):
             cur = w
     if cur:
         lines.append(cur)
-    return lines[:3]
+    return lines[:2]
 
 
 def build_reel_logo_overlay_png(out_png, width=1080, height=1920):
     canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     scale = width / 1080.0
-    lg = load_clean_logo(int(250 * scale), int(145 * scale))
+    lg = load_clean_logo(int(240 * scale), int(140 * scale))
     if lg is not None:
-        lx, ly = int(42 * scale), int(118 * scale)
+        lx, ly = int(42 * scale), int(116 * scale)
         scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         ImageDraw.Draw(scrim).rounded_rectangle(
             (
@@ -701,7 +660,7 @@ def build_reel_logo_overlay_png(out_png, width=1080, height=1920):
                 min(height, ly + lg.height + int(12 * scale)),
             ),
             radius=int(24 * scale),
-            fill=(6, 6, 10, 145),
+            fill=(6, 6, 10, 140),
         )
         canvas = Image.alpha_composite(
             canvas, scrim.filter(ImageFilter.GaussianBlur(int(14 * scale)))
@@ -711,54 +670,53 @@ def build_reel_logo_overlay_png(out_png, width=1080, height=1920):
     return out_png
 
 
-def build_scene_card_png(
+def build_editorial_card_png(
     out_png, headline, subline, width=1080, height=1920, position="lower"
 ):
-    """Agency-grade dark-glass lower-third or top hook card positioned inside IG Reels safe zone."""
+    """Sleek ultra-minimalist dark-glass luxury agency tag positioned inside IG Reels safe zone."""
     canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     scale = width / 1080.0
-    margin_x = int(56 * scale)
-    max_text_w = width - (margin_x * 2) - int(74 * scale)
-    f_head = load_font(int(36 * scale), bold=True)
+    margin_x = int(60 * scale)
+    max_text_w = width - (margin_x * 2) - int(72 * scale)
+    f_head = load_font(int(40 * scale), bold=True)
     f_sub = load_font(int(24 * scale), bold=False)
 
     tmp_dr = ImageDraw.Draw(canvas)
     h_lines = wrap_text(tmp_dr, headline, f_head, max_text_w)
     s_lines = wrap_text(tmp_dr, subline, f_sub, max_text_w)
-    line_h1 = int(46 * scale)
+    line_h1 = int(48 * scale)
     line_h2 = int(34 * scale)
-    card_h = int(48 * scale) + len(h_lines) * line_h1 + len(s_lines) * line_h2
+    card_h = int(40 * scale) + len(h_lines) * line_h1 + len(s_lines) * line_h2
 
-    if position == "top":
-        card_top = int(295 * scale)
-    else:
-        # Strictly above IG bottom caption/username area (bottom ~420px unsafe)
-        card_top = height - int(490 * scale) - card_h
-
+    card_top = int(280 * scale) if position == "top" else (height - int(485 * scale) - card_h)
     box = (margin_x, card_top, width - margin_x, card_top + card_h)
+
     pill = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     pdr = ImageDraw.Draw(pill)
     pdr.rounded_rectangle(
-        box, radius=int(22 * scale), fill=(8, 8, 12, 195), outline=(212, 175, 55, 110), width=max(1, int(2 * scale))
+        box,
+        radius=int(20 * scale),
+        fill=(7, 7, 11, 185),
+        outline=(212, 175, 55, 130),
+        width=max(1, int(2 * scale)),
     )
     pdr.rounded_rectangle(
         (
             margin_x + int(18 * scale),
-            card_top + int(22 * scale),
-            margin_x + int(26 * scale),
-            card_top + card_h - int(22 * scale),
+            card_top + int(18 * scale),
+            margin_x + int(25 * scale),
+            card_top + card_h - int(18 * scale),
         ),
         radius=int(4 * scale),
         fill=(212, 175, 55, 255),
     )
     canvas = Image.alpha_composite(canvas, pill)
     dr = ImageDraw.Draw(canvas)
-    tx = margin_x + int(46 * scale)
-    cy = card_top + int(22 * scale)
+    tx = margin_x + int(44 * scale)
+    cy = card_top + int(18 * scale)
     for ln in h_lines:
-        dr.text((tx, cy), ln, fill=(248, 245, 236, 255), font=f_head)
+        dr.text((tx, cy), ln, fill=(250, 248, 240, 255), font=f_head)
         cy += line_h1
-    cy += int(4 * scale)
     for ln in s_lines:
         dr.text((tx, cy), ln, fill=(224, 190, 82, 255), font=f_sub)
         cy += line_h2
@@ -819,47 +777,63 @@ def build_endcard_png(out_png, width=1080, height=1920):
     return out_png
 
 
-def generate_cinematic_bgm_wav(out_wav, duration_sec, rhythmic=True, gain=0.28, sr=44100):
-    """Royalty-free procedural luxury showroom underscore (rhythmic 94 BPM pulse for montages; warm ambient for explainers)."""
+def generate_modern_luxury_beat_wav(out_wav, duration_sec, rhythmic=True, gain=0.30, sr=44100):
+    """Modern 106 BPM dark-luxury automotive showroom pulse (deep sub-bass progression + crisp offbeat hi-hat + warm pad)."""
     n = max(sr, int(sr * duration_sec))
     t = np.linspace(0.0, n / float(sr), n, endpoint=False, dtype=np.float32)
 
-    # Warm D minor 9 dark-luxury cinema harmony
-    breath = 0.72 + 0.28 * np.sin(2.0 * np.pi * 0.16 * t)
-    sub = 0.34 * np.sin(2.0 * np.pi * 73.42 * t) + 0.16 * np.sin(2.0 * np.pi * 110.00 * t)
+    beat_sec = 60.0 / 106.0
+    bar_idx = np.floor(t / (beat_sec * 4.0)).astype(np.int32) % 4
+    # 4-bar minor cinematic progression: D2 -> Bb1 -> C2 -> A1
+    bass_roots = np.array([73.42, 58.27, 65.41, 55.00], dtype=np.float32)
+    f0 = bass_roots[bar_idx]
+    phase_bass = np.cumsum(2.0 * np.pi * f0 / float(sr))
+
+    # Warm lush pad following progression
     pad_l = (
-        sub
-        + 0.18 * np.sin(2.0 * np.pi * 146.83 * t)
-        + 0.13 * np.sin(2.0 * np.pi * 174.61 * t)
-        + 0.11 * np.sin(2.0 * np.pi * 220.00 * t)
-        + 0.08 * np.sin(2.0 * np.pi * 261.63 * t)
-        + 0.05 * np.sin(2.0 * np.pi * 329.63 * t)
-    ) * breath
+        0.26 * np.sin(phase_bass)
+        + 0.16 * np.sin(phase_bass * 2.0)
+        + 0.10 * np.sin(phase_bass * 3.0 + 0.3)
+        + 0.08 * np.sin(2.0 * np.pi * 220.0 * t)
+        + 0.06 * np.sin(2.0 * np.pi * 261.63 * t)
+    )
     pad_r = (
-        sub
-        + 0.18 * np.sin(2.0 * np.pi * 147.25 * t + 0.4)
-        + 0.13 * np.sin(2.0 * np.pi * 174.15 * t + 0.9)
-        + 0.11 * np.sin(2.0 * np.pi * 220.45 * t + 0.3)
-        + 0.08 * np.sin(2.0 * np.pi * 261.20 * t + 0.7)
-        + 0.05 * np.sin(2.0 * np.pi * 330.15 * t + 1.1)
-    ) * breath
+        0.26 * np.sin(phase_bass + 0.15)
+        + 0.16 * np.sin(phase_bass * 2.0 + 0.4)
+        + 0.10 * np.sin(phase_bass * 3.0 + 0.8)
+        + 0.08 * np.sin(2.0 * np.pi * 220.6 * t + 0.5)
+        + 0.06 * np.sin(2.0 * np.pi * 261.1 * t + 0.9)
+    )
 
     if rhythmic:
-        # Subtle 94 BPM deep kick heartbeat + soft eighth-note bass pulse (agency reel energy)
-        beat_sec = 60.0 / 94.0
-        phase = np.mod(t, beat_sec)
-        kick_env = np.exp(-phase * 18.0)
-        kick_freq = 48.0 + 75.0 * np.exp(-phase * 38.0)
-        kick = 0.42 * kick_env * np.sin(2.0 * np.pi * kick_freq * phase)
-        # Subtle off-beat shimmer pluck
-        half_phase = np.mod(t + (beat_sec * 0.5), beat_sec)
-        pluck = 0.09 * np.exp(-half_phase * 14.0) * np.sin(2.0 * np.pi * 440.0 * half_phase)
-        pad_l = pad_l + kick + pluck
-        pad_r = pad_r + kick + (pluck * 0.85)
+        b_phase = np.mod(t, beat_sec)
+        # Tight punchy kick on every beat
+        kick = 0.52 * np.exp(-b_phase * 22.0) * np.sin(
+            2.0 * np.pi * (46.0 + 82.0 * np.exp(-b_phase * 42.0)) * b_phase
+        )
+        # Sidechain pump feel on the pad
+        sidechain = 0.45 + 0.55 * (1.0 - np.exp(-b_phase * 12.0))
+        pad_l *= sidechain
+        pad_r *= sidechain
+
+        # Soft crisp off-beat hi-hat tick (deterministic noise burst)
+        rng = np.random.default_rng(42)
+        noise = rng.standard_normal(n).astype(np.float32)
+        # High-pass difference for metallic hat texture
+        hp = np.diff(noise, prepend=0.0)
+        off_phase = np.mod(t + beat_sec * 0.5, beat_sec)
+        hat = 0.09 * np.exp(-off_phase * 48.0) * hp
+
+        # Clean rhythmic bass pluck on 8th notes
+        eighth = np.mod(t, beat_sec * 0.5)
+        pluck = 0.14 * np.exp(-eighth * 16.0) * np.sin(phase_bass * 2.0)
+
+        pad_l = pad_l + kick + hat + pluck
+        pad_r = pad_r + kick + (hat * 0.9) + (pluck * 0.95)
 
     env = np.ones(n, dtype=np.float32)
-    fi = min(n // 3, int(0.5 * sr))
-    fo = min(n // 3, int(1.2 * sr))
+    fi = min(n // 4, int(0.35 * sr))
+    fo = min(n // 3, int(1.1 * sr))
     if fi > 0:
         env[:fi] = np.linspace(0.0, 1.0, fi, dtype=np.float32)
     if fo > 0:
@@ -877,7 +851,6 @@ def generate_cinematic_bgm_wav(out_wav, duration_sec, rhythmic=True, gain=0.28, 
 
 
 def synthesize_voice_edge_tts(beats, voice_name, rate_str, work_dir):
-    """Generates per-beat neural voiceovers via edge-tts and returns exact beat timings + combined MP3."""
     try:
         import edge_tts
     except Exception as e:
@@ -900,25 +873,23 @@ def synthesize_voice_edge_tts(beats, voice_name, rate_str, work_dir):
         return None, []
 
     timings = []
-    cur_t = 0.25  # brief 0.25s visual breath before narrator starts
+    cur_t = 0.20
     valid_files = []
-    for idx, fp in enumerate(mp3_files):
+    for fp in mp3_files:
         if not fp.exists() or fp.stat().st_size < 1000:
             return None, []
         dur = probe_media_duration(fp)
-        if dur < 1.0:
+        if dur < 0.8:
             return None, []
-        timings.append((round(cur_t, 2), round(cur_t + dur + 0.2, 2), dur))
-        cur_t += dur + 0.30
+        timings.append((round(cur_t, 2), round(cur_t + dur + 0.15, 2), dur))
+        cur_t += dur + 0.22
         valid_files.append(fp)
 
-    # Stitch beats with crisp 0.30s breaths into one clean 44.1kHz stereo voice track
     vo_wav = work_dir / "voice_master.wav"
     cmd = ["ffmpeg", "-y"]
     fc_parts = []
     concat_in = []
-    # Leading 0.25s silence
-    cmd.extend(["-f", "lavfi", "-t", "0.25", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+    cmd.extend(["-f", "lavfi", "-t", "0.20", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
     concat_in.append("[0:a]")
     in_idx = 1
     for i, fp in enumerate(valid_files):
@@ -926,7 +897,7 @@ def synthesize_voice_edge_tts(beats, voice_name, rate_str, work_dir):
         fc_parts.append(f"[{in_idx}:a]aformat=sample_rates=44100:channel_layouts=stereo[v{i}]")
         concat_in.append(f"[v{i}]")
         in_idx += 1
-        cmd.extend(["-f", "lavfi", "-t", "0.30", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+        cmd.extend(["-f", "lavfi", "-t", "0.22", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
         concat_in.append(f"[{in_idx}:a]")
         in_idx += 1
     fc = ";".join(fc_parts + [f"{''.join(concat_in)}concat=n={len(concat_in)}:v=0:a=1[aout]"])
@@ -944,44 +915,37 @@ def normalize_clip_chain(inp_idx, is_portrait, width, height, dur_sec, out_label
             f"[{inp_idx}:v]trim=duration={dur_sec:.2f},setpts=PTS-STARTPTS,"
             f"scale={width}:{height}:force_original_aspect_ratio=increase,"
             f"crop={width}:{height},setsar=1,fps=30,"
-            f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.08:brightness=0.02:saturation=1.10,"
-            f"unsharp=3:3:0.5:3:3:0.0,format=yuv420p[{out_label}]"
+            f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.10:brightness=0.01:saturation=1.12,"
+            f"unsharp=3:3:0.6:3:3:0.0,vignette=PI/6,format=yuv420p[{out_label}]"
         )
     return (
         f"[{inp_idx}:v]trim=duration={dur_sec:.2f},setpts=PTS-STARTPTS,split=2[bg{inp_idx}][fg{inp_idx}];"
         f"[bg{inp_idx}]scale={width}:{height}:force_original_aspect_ratio=increase,"
-        f"crop={width}:{height},gblur=sigma=22,eq=brightness=-0.22:saturation=0.75,"
+        f"crop={width}:{height},gblur=sigma=22,eq=brightness=-0.24:saturation=0.72,"
         f"setsar=1,fps=30,format=yuv420p[bgo{inp_idx}];"
         f"[fg{inp_idx}]scale={width}:{height}:force_original_aspect_ratio=decrease,"
-        f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.08:brightness=0.02:saturation=1.10,"
-        f"unsharp=3:3:0.5:3:3:0.0,setsar=1,fps=30,format=yuv420p[fgo{inp_idx}];"
-        f"[bgo{inp_idx}][fgo{inp_idx}]overlay=(W-w)/2:(H-h)/2,format=yuv420p[{out_label}]"
+        f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.10:brightness=0.01:saturation=1.12,"
+        f"unsharp=3:3:0.6:3:3:0.0,setsar=1,fps=30,format=yuv420p[fgo{inp_idx}];"
+        f"[bgo{inp_idx}][fgo{inp_idx}]overlay=(W-w)/2:(H-h)/2,vignette=PI/6,format=yuv420p[{out_label}]"
     )
 
 
-def build_multiclip_filter_complex(clip_specs, card_windows, width, height, xf=0.45):
-    """
-    clip_specs: list of (is_portrait, dur_sec) for inputs 0..N-1
-    Input N = endcard PNG (2.5s)
-    Input N+1 = persistent top-left logo PNG
-    Inputs N+2 .. N+2+K-1 = timed scene/caption card PNGs matching card_windows [(start, end), ...]
-    """
+def build_multiclip_filter_complex(clip_specs, card_windows, width, height, xf=0.35):
     n = len(clip_specs)
     parts = []
     for i, (is_port, dur) in enumerate(clip_specs):
         parts.append(normalize_clip_chain(i, is_port, width, height, dur, f"c{i}"))
 
-    # Chain smooth cinematic crossfades across all video clips
     if n == 1:
         cur_lbl = "c0"
         total_dur = clip_specs[0][1]
     else:
         cur_lbl = "c0"
         total_dur = clip_specs[0][1]
-        transitions = ["fade", "smoothleft", "dissolve", "smoothright"]
+        transitions = ["fadeblack", "smoothleft", "dissolve", "smoothright", "fade"]
         for i in range(1, n):
-            eff_xf = min(xf, clip_specs[i][1] * 0.3, total_dur * 0.3)
-            offset = max(0.5, round(total_dur - eff_xf, 2))
+            eff_xf = min(xf, clip_specs[i][1] * 0.25, total_dur * 0.25)
+            offset = max(0.4, round(total_dur - eff_xf, 2))
             tr = transitions[(i - 1) % len(transitions)]
             nxt_lbl = f"xf{i}"
             parts.append(
@@ -1005,31 +969,26 @@ def build_multiclip_filter_complex(clip_specs, card_windows, width, height, xf=0
     end_inp = n
     parts.append(f"[{cur_ov}]format=yuv420p[v_main]")
     parts.append(
-        f"[{end_inp}:v]scale={width}:{height},setsar=1,fps=30,fade=t=in:st=0:d=0.35,format=yuv420p[v_end]"
+        f"[{end_inp}:v]scale={width}:{height},setsar=1,fps=30,fade=t=in:st=0:d=0.30,format=yuv420p[v_end]"
     )
     parts.append("[v_main][v_end]concat=n=2:v=1:a=0[vout]")
-    return ";".join(parts), round(total_dur + 2.5, 2)
+    return ";".join(parts), round(total_dur + 2.2, 2)
 
 
 def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythmic_bgm=True):
-    """
-    clip_paths: list of (Path, start_ts, seg_dur, is_portrait)
-    cards_meta: list of (headline, subline, start_t, end_t, pos)
-    """
     work_dir = Path("/tmp/agency_render")
     work_dir.mkdir(parents=True, exist_ok=True)
     clip_specs = [(is_p, seg_d) for (_, _, seg_d, is_p) in clip_paths]
     card_windows = [(st, en) for (_, _, st, en, _) in cards_meta]
 
     _, est_total_dur = build_multiclip_filter_complex(clip_specs, card_windows, 1080, 1920)
-    bgm_wav = generate_cinematic_bgm_wav(
+    bgm_wav = generate_modern_luxury_beat_wav(
         work_dir / "bgm_agency.wav",
         est_total_dur + 0.4,
         rhythmic=rhythmic_bgm,
-        gain=0.14 if vo_wav else 0.28,
+        gain=0.14 if vo_wav else 0.30,
     )
 
-    # Mix voiceover + ducked luxury BGM if narrator is present
     audio_master = bgm_wav
     if vo_wav and Path(vo_wav).exists():
         mixed_wav = work_dir / "mixed_master.wav"
@@ -1042,7 +1001,7 @@ def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythm
                 "-i",
                 str(vo_wav),
                 "-filter_complex",
-                "[0:a]volume=0.55[bg];[1:a]volume=1.35[vo];[bg][vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
+                "[0:a]volume=0.50[bg];[1:a]volume=1.35[vo];[bg][vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
                 "-map",
                 "[aout]",
                 str(mixed_wav),
@@ -1057,12 +1016,13 @@ def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythm
             log(f"AUDIO_MIX_WARN: {(rmix.stderr or '')[-160:]}")
 
     last_err = "unknown"
-    for width, height, crf in [(1080, 1920, "24"), (720, 1280, "27")]:
+    # Keep 1080x1920 Full HD first (crf=25 fits ~18-22s cleanly under 14 MB)
+    for width, height, crf in [(1080, 1920, "25"), (720, 1280, "26")]:
         end_png = build_endcard_png(work_dir / f"end_{width}.png", width, height)
         logo_png = build_reel_logo_overlay_png(work_dir / f"logo_{width}.png", width, height)
         card_pngs = []
         for idx, (head, sub, _, _, pos) in enumerate(cards_meta):
-            cp = build_scene_card_png(
+            cp = build_editorial_card_png(
                 work_dir / f"card_{idx}_{width}.png", head, sub, width, height, position=pos
             )
             card_pngs.append(cp)
@@ -1074,7 +1034,7 @@ def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythm
         cmd = ["ffmpeg", "-y"]
         for vp, st_ts, seg_d, _ in clip_paths:
             cmd.extend(["-ss", str(st_ts), "-t", f"{seg_d + 0.15:.2f}", "-i", str(vp)])
-        cmd.extend(["-loop", "1", "-t", "2.5", "-i", str(end_png)])
+        cmd.extend(["-loop", "1", "-t", "2.2", "-i", str(end_png)])
         cmd.extend(["-i", str(logo_png)])
         for cp in card_pngs:
             cmd.extend(["-i", str(cp)])
@@ -1124,7 +1084,7 @@ def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythm
             continue
         sz = out_mp4.stat().st_size
         if 50_000 < sz <= 18_500_000:
-            note = f"v6_{width}x{height}_{len(clip_paths)}clips_{total_dur:.1f}s_{sz // 1024}KB"
+            note = f"v61_{width}x{height}_{len(clip_paths)}cuts_{total_dur:.1f}s_{sz // 1024}KB"
             log(f"AGENCY_REEL_OK: {note}")
             return True, note
         last_err = f"size_out_of_bounds_{sz}"
@@ -1132,8 +1092,8 @@ def render_agency_multiclip(clip_paths, cards_meta, out_mp4, vo_wav=None, rhythm
     return False, last_err
 
 
-def select_fresh_video_combo(all_vids, history, count=3):
-    """Picks 3-4 distinct high-quality videos; remixes fresh non-repeating combos once all singles are used."""
+def select_fresh_video_combo(all_vids, history, count=5):
+    """Picks 4-5 distinct high-quality studio clips; rotates fresh non-repeating combinations."""
     done_sources = {h.get("source", "") for h in history if h.get("status") == "PASS"}
     pool = []
     for fid, nm in all_vids[:12]:
@@ -1148,7 +1108,6 @@ def select_fresh_video_combo(all_vids, history, count=3):
         return pool
 
     k = min(count, len(pool))
-    # Rotate starting window across pool so consecutive runs always remix fresh combos
     used_combos = {
         h.get("source", "")
         for h in history
@@ -1157,7 +1116,6 @@ def select_fresh_video_combo(all_vids, history, count=3):
     n = len(pool)
     for shift in range(n):
         picked = [pool[(shift + i * 2) % n] for i in range(k)]
-        # Deduplicate while preserving order
         seen_nm, uniq = set(), []
         for p in picked:
             if p[3] not in seen_nm:
@@ -1229,15 +1187,14 @@ def prepare(dry_run, mode_req):
     day = ist_now().weekday()  # 1=Tue, 3=Thu, 5=Sat
     chosen = mode_req
     if chosen == "auto":
-        # Thu -> AI Narrated Product/Service Explainer | Sat -> 3-4 Clip Mashup | Tue -> Pro Photo (or Montage if photos done)
-        if day == 3 and all_after_vids:
-            chosen = "explainer"
-        elif day == 5 and all_after_vids:
+        # Cinema-First Default: Thu & Sat -> Fast-Cut 1080p Agency Montage (zero robotic TTS)
+        # Tue -> OpenCV-graded After Photo (or Montage if photo queue finishes)
+        if day in (3, 5) and all_after_vids:
             chosen = "montage"
         elif after_imgs:
             chosen = "after_photo"
         elif all_after_vids:
-            chosen = "montage" if (len(history) % 2 == 0) else "explainer"
+            chosen = "montage"
         else:
             chosen = "after_photo"
 
@@ -1250,11 +1207,43 @@ def prepare(dry_run, mode_req):
     out_name = ""
 
     if chosen in ("montage", "explainer", "reel") and all_after_vids:
-        out_name = f"preview_{chosen}_v6.mp4" if dry_run else "reel_latest.mp4"
+        out_name = f"preview_{chosen}_v61.mp4" if dry_run else "reel_latest.mp4"
         out_mp4 = Path("published") / out_name
 
-        if chosen == "explainer":
-            # Pick next rotating script (alternates EN-IN & HI-IN automatically)
+        if chosen == "montage":
+            # Fast-cut 18-21s Full HD 1080x1920 agency showreel (5 rapid cuts across 4-5 studio clips)
+            picked = select_fresh_video_combo(all_after_vids, history, count=5)
+            if picked:
+                deck = CINEMA_CUT_DECKS[len(history) % len(CINEMA_CUT_DECKS)]
+                clip_paths = []
+                cards_meta = []
+                cur_t = 0.25
+                for idx, (_, _, vp, nm, dur, is_p) in enumerate(picked):
+                    st_ts, seg_d = find_sharp_segment(vp, target_dur=3.5, prefer_late=(idx % 2 == 1))
+                    clip_paths.append((vp, st_ts, seg_d, is_p))
+                    head, sub = deck[idx % len(deck)]
+                    pos = "top" if idx == 0 else "lower"
+                    cards_meta.append((head, sub, round(cur_t, 2), round(cur_t + seg_d - 0.55, 2), pos))
+                    cur_t += seg_d - 0.35
+
+                ok, note = render_agency_multiclip(
+                    clip_paths, cards_meta, out_mp4, vo_wav=None, rhythmic_bgm=True
+                )
+                if ok:
+                    media_kind = "reel"
+                    src_name = f"MONTAGE:{'+'.join(p[3] for p in picked[:4])}"
+                    score = round(sum(p[1] for p in picked) / len(picked), 1)
+                    corner = "top_left_safe"
+                    stage1_note = note
+                else:
+                    stage1_note = f"MONTAGE_FALLBACK({note})"
+                    log(f"MONTAGE_FALLBACK: {note}; falling back to video_frame.")
+                    chosen = "video_frame"
+            else:
+                chosen = "video_frame"
+
+        elif chosen == "explainer":
+            # Tight 18-24s 1080p Explainer (proper Devanagari hi-IN / crisp en-IN)
             exp_runs = sum(1 for h in history if h.get("mode") == "EXPLAINER" and h.get("status") == "PASS")
             script = EXPLAINER_SCRIPTS[exp_runs % len(EXPLAINER_SCRIPTS)]
             work_dir = Path("/tmp/explainer_tts")
@@ -1263,28 +1252,21 @@ def prepare(dry_run, mode_req):
                 script["beats"], script["voice"], script["rate"], work_dir
             )
             if vo_wav and timings:
-                total_vo = timings[-1][1] + 0.3
+                total_vo = min(24.0, timings[-1][1] + 0.25)
                 tts_tag = f"tts={script['lang']}"
             else:
-                # Self-healing fallback: crisp timed spec-cards + luxury beat
-                timings = [(0.3, 5.2, 4.9), (5.5, 10.6, 5.1), (10.9, 16.0, 5.1), (16.3, 21.2, 4.9)]
-                total_vo = 21.6
+                timings = [(0.2, 4.4, 4.2), (4.6, 8.8, 4.2), (9.0, 13.2, 4.2), (13.4, 17.6, 4.2)]
+                total_vo = 18.0
                 vo_wav = None
                 tts_tag = "tts=fallback_bgm"
 
-            # Gather 3-4 real detailing studio clips to cover full narrator duration
             picked = select_fresh_video_combo(all_after_vids, history, count=4)
             if picked:
-                per_clip = max(4.5, (total_vo / len(picked)) + 0.55)
+                per_clip = max(3.6, min(6.2, (total_vo / len(picked)) + 0.45))
                 clip_paths = []
-                for _, _, vp, nm, dur, is_p in picked:
-                    st_ts, seg_d = find_sharp_segment(vp, target_dur=min(per_clip, max(3.6, dur - 0.1)))
+                for idx, (_, _, vp, nm, dur, is_p) in enumerate(picked):
+                    st_ts, seg_d = find_sharp_segment(vp, target_dur=per_clip, prefer_late=(idx % 2 == 1))
                     clip_paths.append((vp, st_ts, seg_d, is_p))
-                # If total clip duration is shorter than voiceover, loop first clip cleanly at end
-                while sum(c[2] for c in clip_paths) - (0.45 * max(0, len(clip_paths) - 1)) < total_vo and len(clip_paths) < 6:
-                    vp, _, _, is_p = clip_paths[len(clip_paths) % len(picked)]
-                    _, dur, _, _, _ = probe_video(vp)
-                    clip_paths.append((vp, 0.0, min(6.0, max(3.6, dur - 0.1)), is_p))
 
                 cards_meta = []
                 for (head, sub, _), (st_t, en_t, _) in zip(script["beats"], timings):
@@ -1306,43 +1288,12 @@ def prepare(dry_run, mode_req):
             else:
                 chosen = "video_frame"
 
-        elif chosen == "montage":
-            picked = select_fresh_video_combo(all_after_vids, history, count=4)
-            if picked:
-                scene_pack = MONTAGE_SCENES[len(history) % len(MONTAGE_SCENES)]
-                clip_paths = []
-                cards_meta = []
-                cur_t = 0.2
-                for idx, (_, _, vp, nm, dur, is_p) in enumerate(picked):
-                    st_ts, seg_d = find_sharp_segment(vp, target_dur=min(6.0, max(3.6, dur - 0.1)))
-                    clip_paths.append((vp, st_ts, seg_d, is_p))
-                    head, sub = scene_pack[idx % len(scene_pack)]
-                    pos = "top" if idx == 0 else "lower"
-                    cards_meta.append((head, sub, round(cur_t, 2), round(cur_t + seg_d - 0.65, 2), pos))
-                    cur_t += seg_d - 0.45
-
-                ok, note = render_agency_multiclip(
-                    clip_paths, cards_meta, out_mp4, vo_wav=None, rhythmic_bgm=True
-                )
-                if ok:
-                    media_kind = "reel"
-                    src_name = f"MONTAGE:{'+'.join(p[3] for p in picked)}"
-                    score = round(sum(p[1] for p in picked) / len(picked), 1)
-                    corner = "top_left_safe"
-                    stage1_note = note
-                else:
-                    stage1_note = f"MONTAGE_FALLBACK({note})"
-                    log(f"MONTAGE_FALLBACK: {note}; falling back to video_frame.")
-                    chosen = "video_frame"
-            else:
-                chosen = "video_frame"
-
         else:  # single "reel" mode
             picked = select_fresh_video_combo(unposted_vids or all_after_vids, history, count=1)
             if picked:
                 _, vsc, vp, vnm, dur, is_p = picked[0]
-                st_ts, seg_d = find_sharp_segment(vp, target_dur=min(16.0, max(3.6, dur - 0.1)))
-                cards_meta = [("MIRROR GLOSS FINISH", "BALITIKURI, HOWRAH  |  DRIVE & SHINE", 0.2, 3.4, "top")]
+                st_ts, seg_d = find_sharp_segment(vp, target_dur=14.0)
+                cards_meta = [("MIRROR GLOSS FINISH", "BALITIKURI, HOWRAH  |  DRIVE & SHINE", 0.2, 3.2, "top")]
                 ok, note = render_agency_multiclip(
                     [(vp, st_ts, seg_d, is_p)], cards_meta, out_mp4, vo_wav=None, rhythmic_bgm=True
                 )
@@ -1406,7 +1357,7 @@ def prepare(dry_run, mode_req):
         if out_im is None:
             sys.exit("FAIL: Could not prepare any valid After image or video.")
 
-        out_name = "preview_v6.jpg" if dry_run else f"ds_{ts}.jpg"
+        out_name = "preview_v61.jpg" if dry_run else f"ds_{ts}.jpg"
         out_im.save(Path("published") / out_name, "JPEG", quality=94, subsampling=0)
 
     rem = max(0, len(after_imgs) + len(unposted_vids) - (0 if dry_run else 1))
@@ -1434,9 +1385,12 @@ def resolve_public_url(output_name, is_video=False):
     pages_url = f"{PAGES_BASE}/published/{output_name}"
     min_bytes = 50_000 if is_video else 8_000
 
-    # For videos, prefer GitHub Pages (proper video/mp4 Content-Type) for first 25s, then fall back to raw
     for attempt in range(12):
-        candidates = [pages_url] if (is_video and attempt < 5) else ([pages_url, raw_url] if is_video else [raw_url, pages_url])
+        candidates = (
+            [pages_url]
+            if (is_video and attempt < 5)
+            else ([pages_url, raw_url] if is_video else [raw_url, pages_url])
+        )
         for u in candidates:
             try:
                 r = requests.head(u, allow_redirects=True, timeout=15)
