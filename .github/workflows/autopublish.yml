@@ -14,10 +14,12 @@ on:
         default: auto
         options:
           - auto
+          - explainer
+          - montage
+          - reel
           - after_photo
           - video_frame
           - split
-          - reel
 permissions:
   contents: write
 concurrency:
@@ -26,7 +28,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -34,11 +36,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install Open-Source Media Stack
+      - name: Install Agency Cloud Media Stack (v6.0)
         run: |
-          pip install --quiet pillow requests gdown opencv-python-headless numpy
+          pip install --quiet pillow requests gdown opencv-python-headless numpy edge-tts
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - name: Stage 1 - Vault Analysis, OpenCV Grade & Brand Overlay
+      - name: Stage 1 - Vault Analysis, Agency Montage / AI Explainer & Brand Overlay
         run: |
           MODE="${{ inputs.mode || 'auto' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -52,7 +54,7 @@ jobs:
           git config user.name "DriveShineBot"
           git config user.email "officialdriveandshine@gmail.com"
           git add -A published/
-          git diff --cached --quiet || (git commit -m "Publish v5 detailing asset" && git pull --rebase origin main && git push origin main)
+          git diff --cached --quiet || (git commit -m "Publish v6.0 agency asset" && git pull --rebase origin main && git push origin main)
       - name: Stage 2 - Verify HTTP 200 & Meta Graph Publish
         env:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
