@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+import wave
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from PIL import (
 
 T0 = time.time()
 REPO = "officialsahil925-stack/drive-and-shine-autopublisher"
+PAGES_BASE = "https://officialsahil925-stack.github.io/drive-and-shine-autopublisher"
 DRIVE_URL = "https://drive.google.com/drive/folders/1WN4bOPT_weupC-Cm8gGDmj56faKVHfKw"
 GRAPH_VER = os.environ.get("META_GRAPH_VERSION", "v21.0").strip() or "v21.0"
 API = f"https://graph.facebook.com/{GRAPH_VER}"
@@ -35,6 +37,12 @@ VID_EXTS = {".mp4", ".mov", ".m4v"}
 BRAND_NAME = "Drive & Shine"
 BRAND_ADDR = "Sekh para, Balitikuri, Near HP Petrol Pump, Howrah 711403"
 BRAND_PHONE = "6292070697"
+
+REEL_HOOKS = [
+    ("MIRROR GLOSS FINISH", "BALITIKURI, HOWRAH  |  DRIVE & SHINE"),
+    ("PRECISION PAINT CORRECTION", "SWIRL-FREE SHINE  |  HOWRAH 711403"),
+    ("SHOWROOM REFLECTION", "CAR & BIKE DETAILING  |  CALL 6292070697"),
+]
 
 CAPTIONS = [
     (
@@ -99,7 +107,8 @@ def ist_now():
     return datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
 
 
-def already_posted_recently(history, window_seconds=21600):
+def already_posted_recently(history, window_seconds=50400):
+    """14-hour guard prevents late GitHub backup crons from double-posting after cron-job.org."""
     now = datetime.now(timezone.utc)
     for h in reversed(history):
         if h.get("status") == "PASS" and h.get("ts"):
@@ -187,7 +196,7 @@ def download_item(fid, name):
             r = requests.get(
                 f"https://drive.google.com/uc?export=download&id={fid}",
                 allow_redirects=True,
-                timeout=35,
+                timeout=40,
             )
             if r.status_code == 200 and len(r.content) > 15000:
                 out_p.write_bytes(r.content)
@@ -218,43 +227,48 @@ def probe_video(vid_path):
         "-v",
         "error",
         "-show_entries",
-        "format=duration:stream=codec_type,width,height",
+        "format=duration:stream=codec_type,width,height:stream_tags=rotate",
         "-of",
         "json",
         str(vid_path),
     ]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
-    dur, w, h, has_audio = 5.0, 1080, 1920, False
+    dur, w, h, has_audio, has_video = 0.0, 0, 0, False, False
     if r.returncode == 0 and r.stdout.strip():
         try:
             data = json.loads(r.stdout)
-            dur = max(1.0, float(data.get("format", {}).get("duration", 5.0)))
+            dur = float(data.get("format", {}).get("duration", 0.0) or 0.0)
             for s in data.get("streams", []):
-                if s.get("codec_type") == "video":
-                    w = int(s.get("width", w) or w)
-                    h = int(s.get("height", h) or h)
+                if s.get("codec_type") == "video" and not has_video:
+                    has_video = True
+                    w = int(s.get("width", 0) or 0)
+                    h = int(s.get("height", 0) or 0)
+                    rot = str((s.get("tags") or {}).get("rotate", "0")).strip()
+                    if rot in ("90", "270", "-90", "-270"):
+                        w, h = h, w
                 elif s.get("codec_type") == "audio":
                     has_audio = True
         except Exception:
             pass
-    return dur, w, h, has_audio
+    return dur, w, h, has_audio, has_video
 
 
-def has_ffmpeg_filter(name):
-    try:
-        r = subprocess.run(
-            ["ffmpeg", "-hide_banner", "-filters"],
-            capture_output=True,
-            text=True,
-            timeout=15,
-        )
-        return bool(re.search(rf"\s{re.escape(name)}\s", r.stdout))
-    except Exception:
-        return False
+def score_video_candidate(vid_path):
+    dur, w, h, _, has_video = probe_video(vid_path)
+    if not has_video or dur < 3.0 or w <= 0 or h <= 0:
+        return -1.0, dur, w, h
+    size_mb = vid_path.stat().st_size / 1_000_000.0
+    res_pts = min(40.0, ((w * h) / 1_000_000.0) * 20.0)
+    size_pts = min(30.0, size_mb * 4.0)
+    dur_pts = 20.0 if 6.0 <= dur <= 45.0 else (10.0 if dur >= 3.5 else 0.0)
+    orient_pts = 10.0 if h >= w else 5.0
+    return round(res_pts + size_pts + dur_pts + orient_pts, 1), dur, w, h
 
 
 def extract_best_frame(vid_path):
-    dur, _, _, _ = probe_video(vid_path)
+    dur, _, _, _, has_video = probe_video(vid_path)
+    if not has_video or dur < 1.0:
+        return None
     best = None
     fdir = Path("/tmp/vid_frames")
     fdir.mkdir(parents=True, exist_ok=True)
@@ -286,10 +300,10 @@ def extract_best_frame(vid_path):
     return best
 
 
-def find_sharp_segment(vid_path, max_dur=52.0):
-    dur, _, _, _ = probe_video(vid_path)
-    if dur <= 6.0:
-        return 0.0, dur
+def find_sharp_segment(vid_path, max_dur=18.0):
+    dur, _, _, _, _ = probe_video(vid_path)
+    if dur <= 5.5:
+        return 0.0, round(max(3.0, dur), 2)
     samples = []
     fdir = Path("/tmp/seg_frames")
     fdir.mkdir(parents=True, exist_ok=True)
@@ -314,20 +328,19 @@ def find_sharp_segment(vid_path, max_dur=52.0):
             capture_output=True,
             timeout=20,
         )
-        if fp.exists() and fp.stat().st_size > 6000:
+        if fp.exists() and fp.stat().st_size > 5000:
             g = cv2.imread(str(fp), cv2.IMREAD_GRAYSCALE)
             if g is not None:
                 lap = float(cv2.Laplacian(g, cv2.CV_64F).var())
                 samples.append((ts, lap, float(g.mean())))
     if len(samples) < 4:
-        return 0.0, min(dur, max_dur)
-    # Trim blurry or pitch-black head/tail frames automatically
+        return 0.0, round(min(dur, max_dur), 2)
     median_lap = float(np.median([s[1] for s in samples]))
     min_ok = median_lap * 0.45
     start_ts = 0.0
     for ts, lap, luma in samples[:3]:
         if lap < min_ok or luma < 18:
-            start_ts = min(dur - 4.0, ts + (dur / steps))
+            start_ts = min(max(0.0, dur - 4.0), ts + (dur / steps))
         else:
             break
     end_ts = dur
@@ -344,16 +357,13 @@ def pro_grade(im):
     arr = np.array(im, dtype=np.float32)
     mean_rgb = arr.mean(axis=(0, 1))
     gray_mean = float(mean_rgb.mean())
-    # Damped Gray-World white balance (fixes LED color cast without killing real paint tone)
     scale = np.clip(gray_mean / (mean_rgb + 1e-5), 0.88, 1.12)
     scale = 1.0 + (scale - 1.0) * 0.45
     arr = np.clip(arr * scale, 0, 255).astype(np.uint8)
     bgr = cv2.cvtColor(arr, cv2.COLOR_RGB2BGR)
     luma = float(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).mean())
-    # Conditional denoising strictly for dark night clips
     if luma < 95:
         bgr = cv2.fastNlMeansDenoisingColored(bgr, None, 4, 4, 7, 15)
-    # LAB-space gentle CLAHE for rich clear-coat depth
     lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
     l_ch, a_ch, b_ch = cv2.split(lab)
     clahe = cv2.createCLAHE(
@@ -469,46 +479,260 @@ def load_font(size, bold=True):
     return ImageFont.load_default()
 
 
+def build_reel_logo_overlay_png(out_png, width=1080, height=1920):
+    """Places official gold logo cleanly inside Instagram Reels top-left safe zone."""
+    canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    scale = width / 1080.0
+    lg = load_clean_logo(int(260 * scale), int(150 * scale))
+    if lg is not None:
+        lx, ly = int(42 * scale), int(120 * scale)
+        scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        ImageDraw.Draw(scrim).rounded_rectangle(
+            (
+                max(0, lx - int(16 * scale)),
+                max(0, ly - int(12 * scale)),
+                min(width, lx + lg.width + int(16 * scale)),
+                min(height, ly + lg.height + int(12 * scale)),
+            ),
+            radius=int(24 * scale),
+            fill=(6, 6, 10, 145),
+        )
+        canvas = Image.alpha_composite(canvas, scrim.filter(ImageFilter.GaussianBlur(int(14 * scale))))
+        canvas.alpha_composite(lg, (lx, ly))
+    canvas.save(out_png, "PNG")
+    return out_png
+
+
+def build_reel_hook_png(out_png, headline, subline, width=1080, height=1920):
+    """0.2s-3.4s minimalist dark-glass luxury hook card positioned in IG Reels safe zone."""
+    canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    scale = width / 1080.0
+    margin_x = int(58 * scale)
+    card_top = int(310 * scale)
+    card_h = int(148 * scale)
+    box = (margin_x, card_top, width - margin_x, card_top + card_h)
+
+    pill = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pdr = ImageDraw.Draw(pill)
+    pdr.rounded_rectangle(box, radius=int(22 * scale), fill=(8, 8, 12, 185))
+    # Subtle gold accent bar on left edge
+    pdr.rounded_rectangle(
+        (margin_x + int(18 * scale), card_top + int(22 * scale), margin_x + int(26 * scale), card_top + card_h - int(22 * scale)),
+        radius=int(4 * scale),
+        fill=(212, 175, 55, 255),
+    )
+    canvas = Image.alpha_composite(canvas, pill)
+
+    dr = ImageDraw.Draw(canvas)
+    f_head = load_font(int(44 * scale), bold=True)
+    f_sub = load_font(int(24 * scale), bold=False)
+    tx = margin_x + int(46 * scale)
+    dr.text((tx, card_top + int(24 * scale)), headline, fill=(246, 244, 236, 255), font=f_head)
+    dr.text((tx, card_top + int(88 * scale)), subline, fill=(218, 185, 78, 255), font=f_sub)
+    canvas.save(out_png, "PNG")
+    return out_png
+
+
 def build_endcard_png(out_png, width=1080, height=1920):
+    scale = width / 1080.0
     canvas = Image.new("RGB", (width, height), (10, 10, 13))
     dr = ImageDraw.Draw(canvas)
     gold = (212, 175, 55)
     cream = (242, 240, 232)
     muted = (178, 176, 170)
-    # Subtle minimalist gold borders
-    dr.rectangle((64, 120, width - 64, 124), fill=gold)
-    dr.rectangle((64, height - 124, width - 64, height - 120), fill=gold)
-    lg = load_clean_logo(min(480, width - 180), 300)
+    dr.rectangle((int(64 * scale), int(120 * scale), width - int(64 * scale), int(124 * scale)), fill=gold)
+    dr.rectangle((int(64 * scale), height - int(124 * scale), width - int(64 * scale), height - int(120 * scale)), fill=gold)
+    lg = load_clean_logo(min(int(480 * scale), width - int(180 * scale)), int(300 * scale))
     cy = int(height * 0.34)
     if lg is not None:
         base = canvas.convert("RGBA")
         base.alpha_composite(lg, ((width - lg.width) // 2, cy - lg.height // 2))
         canvas = base.convert("RGB")
         dr = ImageDraw.Draw(canvas)
-        cy += lg.height // 2 + 70
+        cy += lg.height // 2 + int(70 * scale)
     else:
-        f_brand = load_font(68, bold=True)
+        f_brand = load_font(int(68 * scale), bold=True)
         tw = dr.textlength(BRAND_NAME.upper(), font=f_brand)
         dr.text(((width - tw) / 2, cy), BRAND_NAME.upper(), fill=gold, font=f_brand)
-        cy += 110
+        cy += int(110 * scale)
     lines = [
-        ("CAR & BIKE DETAILING STUDIO", load_font(34, bold=True), gold),
-        ("Mirror Gloss | Paint Correction | Interior", load_font(30, bold=False), cream),
-        ("Ceramic | Graphene | Headlight | PPF", load_font(28, bold=False), muted),
-        ("", load_font(20, bold=False), muted),
-        (f"Call / WhatsApp: {BRAND_PHONE}", load_font(44, bold=True), cream),
-        (BRAND_ADDR, load_font(24, bold=False), muted),
-        ("Open Daily: 9:00 AM - 8:00 PM", load_font(28, bold=True), gold),
+        ("CAR & BIKE DETAILING STUDIO", load_font(int(34 * scale), bold=True), gold),
+        ("Mirror Gloss | Paint Correction | Interior", load_font(int(30 * scale), bold=False), cream),
+        ("Ceramic | Graphene | Headlight | PPF", load_font(int(28 * scale), bold=False), muted),
+        ("", load_font(int(20 * scale), bold=False), muted),
+        (f"Call / WhatsApp: {BRAND_PHONE}", load_font(int(44 * scale), bold=True), cream),
+        (BRAND_ADDR, load_font(int(24 * scale), bold=False), muted),
+        ("Open Daily: 9:00 AM - 8:00 PM", load_font(int(28 * scale), bold=True), gold),
     ]
     for txt, font, col in lines:
         if not txt:
-            cy += 24
+            cy += int(24 * scale)
             continue
         tw = dr.textlength(txt, font=font)
         dr.text(((width - tw) / 2, cy), txt, fill=col, font=font)
-        cy += int(getattr(font, "size", 28) * 1.75)
+        cy += int(getattr(font, "size", int(28 * scale)) * 1.75)
     canvas.save(out_png, "PNG")
     return out_png
+
+
+def generate_luxury_bgm_wav(out_wav, duration_sec, sr=44100):
+    """Royalty-free procedural warm dark-luxury showroom ambient underscore (replaces noisy shop audio)."""
+    n = max(sr, int(sr * duration_sec))
+    t = np.linspace(0.0, n / float(sr), n, endpoint=False, dtype=np.float32)
+    # Warm D minor 9 dark-luxury cinema chord pad with gentle breathing modulation
+    breath = 0.72 + 0.28 * np.sin(2.0 * np.pi * 0.14 * t)
+    sub = 0.36 * np.sin(2.0 * np.pi * 73.42 * t) + 0.18 * np.sin(2.0 * np.pi * 110.00 * t)
+    pad_l = (
+        sub
+        + 0.18 * np.sin(2.0 * np.pi * 146.83 * t)
+        + 0.13 * np.sin(2.0 * np.pi * 174.61 * t)
+        + 0.11 * np.sin(2.0 * np.pi * 220.00 * t)
+        + 0.08 * np.sin(2.0 * np.pi * 261.63 * t)
+        + 0.06 * np.sin(2.0 * np.pi * 329.63 * t)
+    ) * breath
+    pad_r = (
+        sub
+        + 0.18 * np.sin(2.0 * np.pi * 147.25 * t + 0.4)
+        + 0.13 * np.sin(2.0 * np.pi * 174.15 * t + 0.9)
+        + 0.11 * np.sin(2.0 * np.pi * 220.45 * t + 0.3)
+        + 0.08 * np.sin(2.0 * np.pi * 261.20 * t + 0.7)
+        + 0.06 * np.sin(2.0 * np.pi * 330.15 * t + 1.1)
+    ) * breath
+    # Smooth fade-in (0.6s) and fade-out (1.2s)
+    env = np.ones(n, dtype=np.float32)
+    fi = min(n // 3, int(0.6 * sr))
+    fo = min(n // 3, int(1.2 * sr))
+    if fi > 0:
+        env[:fi] = np.linspace(0.0, 1.0, fi, dtype=np.float32)
+    if fo > 0:
+        env[-fo:] = np.linspace(1.0, 0.0, fo, dtype=np.float32)
+    stereo = np.stack([pad_l * env, pad_r * env], axis=1)
+    peak = float(np.max(np.abs(stereo))) or 1.0
+    # Subtle -16 dBFS headroom so it feels classy and refined
+    pcm = np.clip((stereo / peak) * 0.24 * 32767.0, -32767, 32767).astype(np.int16)
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+    return out_wav
+
+
+def build_reel_filter_complex(is_portrait, width, height):
+    if is_portrait:
+        base_chain = (
+            f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},setsar=1,fps=30,"
+            f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.08:brightness=0.02:saturation=1.10,"
+            f"unsharp=3:3:0.5:3:3:0.0[base]"
+        )
+    else:
+        base_chain = (
+            f"[0:v]split=2[bg_src][fg_src];"
+            f"[bg_src]scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},gblur=sigma=22,eq=brightness=-0.22:saturation=0.75,"
+            f"setsar=1,fps=30[bg];"
+            f"[fg_src]scale={width}:{height}:force_original_aspect_ratio=decrease,"
+            f"hqdn3d=1.2:1.2:4:4,eq=contrast=1.08:brightness=0.02:saturation=1.10,"
+            f"unsharp=3:3:0.5:3:3:0.0,setsar=1,fps=30[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2[base]"
+        )
+    return (
+        f"{base_chain};"
+        f"[base][2:v]overlay=0:0:eof_action=repeat[v_logo];"
+        f"[v_logo][3:v]overlay=0:0:eof_action=repeat:enable='between(t,0.2,3.4)',"
+        f"format=yuv420p[v_main];"
+        f"[1:v]scale={width}:{height},setsar=1,fps=30,"
+        f"fade=t=in:st=0:d=0.35,format=yuv420p[v_end];"
+        f"[v_main][v_end]concat=n=2:v=1:a=0[vout]"
+    )
+
+
+def transcode_reel(in_mp4, out_mp4, hook_idx=0):
+    start_ts, seg_dur = find_sharp_segment(in_mp4, max_dur=18.0)
+    _, vw, vh, _, has_video = probe_video(in_mp4)
+    if not has_video:
+        return False, "no_video_stream"
+    is_portrait = vh >= vw
+    headline, subline = REEL_HOOKS[hook_idx % len(REEL_HOOKS)]
+    work_dir = Path("/tmp/reel_work")
+    work_dir.mkdir(parents=True, exist_ok=True)
+    bgm_wav = generate_luxury_bgm_wav(work_dir / "luxury_bgm.wav", seg_dur + 2.6)
+
+    last_err = "unknown"
+    for width, height, crf in [(1080, 1920, "24"), (720, 1280, "27")]:
+        end_png = build_endcard_png(work_dir / f"endcard_{width}.png", width, height)
+        logo_png = build_reel_logo_overlay_png(work_dir / f"logo_{width}.png", width, height)
+        hook_png = build_reel_hook_png(work_dir / f"hook_{width}.png", headline, subline, width, height)
+        fcomplex = build_reel_filter_complex(is_portrait, width, height)
+
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-ss",
+            str(start_ts),
+            "-t",
+            str(seg_dur),
+            "-i",
+            str(in_mp4),
+            "-loop",
+            "1",
+            "-t",
+            "2.5",
+            "-i",
+            str(end_png),
+            "-i",
+            str(logo_png),
+            "-i",
+            str(hook_png),
+            "-i",
+            str(bgm_wav),
+            "-filter_complex",
+            fcomplex,
+            "-map",
+            "[vout]",
+            "-map",
+            "4:a",
+            "-c:v",
+            "libx264",
+            "-profile:v",
+            "high",
+            "-level",
+            "4.0",
+            "-pix_fmt",
+            "yuv420p",
+            "-r",
+            "30",
+            "-crf",
+            crf,
+            "-preset",
+            "veryfast",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "128k",
+            "-ar",
+            "44100",
+            "-ac",
+            "2",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        if r.returncode != 0 or not out_mp4.exists():
+            last_err = (r.stderr or "ffmpeg_fail").strip().splitlines()[-1][:180]
+            log(f"REEL_RENDER_WARN ({width}x{height}): {last_err}")
+            continue
+        sz = out_mp4.stat().st_size
+        if sz <= 18_000_000 and sz > 50_000:
+            note = f"pro_reel_{width}x{height}_trim={start_ts}s+{seg_dur}s_{sz // 1024}KB"
+            log(f"REEL_PRO_OK: {note}")
+            return True, note
+        last_err = f"size_out_of_bounds_{sz}"
+        log(f"REEL_SIZE_RETRY: {sz // 1024} KB at {width}x{height}; retrying compact preset.")
+    return False, last_err
 
 
 def make_split(bef_im, aft_im):
@@ -531,120 +755,6 @@ def make_split(bef_im, aft_im):
     return stamp_logo(canvas, avoid_top=True)
 
 
-def transcode_reel(in_mp4, out_mp4):
-    start_ts, seg_dur = find_sharp_segment(in_mp4, max_dur=52.0)
-    _, vw, vh, has_audio = probe_video(in_mp4)
-    # Handle portrait vs landscape cleanly (never slice off the car)
-    if vh >= vw:
-        scale_vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-    else:
-        scale_vf = (
-            "scale=1080:1920:force_original_aspect_ratio=decrease,"
-            "pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=#0a0a0d"
-        )
-    vf_parts = []
-    if has_ffmpeg_filter("deshake"):
-        vf_parts.append("deshake=rx=16:ry=16:edge=mirror")
-    vf_parts.extend(
-        [
-            scale_vf,
-            "hqdn3d=1.2:1.2:4:4",
-            "eq=contrast=1.06:saturation=1.06",
-            "unsharp=3:3:0.5:3:3:0.0",
-            "fps=30",
-            "format=yuv420p",
-        ]
-    )
-    main_vf = ",".join(vf_parts)
-    work_dir = Path("/tmp/reel_work")
-    work_dir.mkdir(parents=True, exist_ok=True)
-    main_clip = work_dir / "main_norm.mp4"
-
-    cmd_main = ["ffmpeg", "-y", "-ss", str(start_ts), "-t", str(seg_dur), "-i", str(in_mp4)]
-    if not has_audio:
-        cmd_main.extend(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
-    cmd_main.extend(["-vf", main_vf, "-c:v", "libx264", "-crf", "23", "-preset", "veryfast"])
-    cmd_main.extend(["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"])
-    if not has_audio:
-        cmd_main.append("-shortest")
-    cmd_main.extend(["-movflags", "+faststart", str(main_clip)])
-
-    r1 = subprocess.run(cmd_main, capture_output=True, text=True, timeout=240)
-    if r1.returncode != 0 or not main_clip.exists():
-        log(f"REEL_MAIN_ERR: {r1.stderr[-300:]}")
-        return False
-
-    # Pure ffmpeg + Pillow branded 2.5s luxury end-card (zero MoviePy bloat)
-    end_png = build_endcard_png(work_dir / "endcard.png", 1080, 1920)
-    end_clip = work_dir / "endcard.mp4"
-    r2 = subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loop",
-            "1",
-            "-i",
-            str(end_png),
-            "-f",
-            "lavfi",
-            "-i",
-            "anullsrc=channel_layout=stereo:sample_rate=44100",
-            "-t",
-            "2.5",
-            "-vf",
-            "fps=30,format=yuv420p,fade=t=in:st=0:d=0.4",
-            "-c:v",
-            "libx264",
-            "-crf",
-            "23",
-            "-preset",
-            "veryfast",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "128k",
-            "-ar",
-            "44100",
-            "-ac",
-            "2",
-            "-shortest",
-            str(end_clip),
-        ],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    if r2.returncode == 0 and end_clip.exists():
-        concat_txt = work_dir / "concat.txt"
-        concat_txt.write_text(f"file '{main_clip}'\nfile '{end_clip}'\n", encoding="utf-8")
-        r3 = subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-f",
-                "concat",
-                "-safe",
-                "0",
-                "-i",
-                str(concat_txt),
-                "-c",
-                "copy",
-                "-movflags",
-                "+faststart",
-                str(out_mp4),
-            ],
-            capture_output=True,
-            text=True,
-            timeout=90,
-        )
-        if r3.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size <= 19_000_000:
-            log(f"REEL_WITH_ENDCARD_OK: trim={start_ts}s+{seg_dur}s + 2.5s endcard")
-            return True
-    # Safe fallback: publish normalized main clip without endcard
-    main_clip.replace(out_mp4)
-    return out_mp4.exists() and out_mp4.stat().st_size <= 19_000_000
-
-
 def prune_published():
     pub = Path("published")
     if not pub.exists():
@@ -657,7 +767,7 @@ def prune_published():
 def prepare(dry_run, mode_req):
     history = load_history()
     if not dry_run and already_posted_recently(history):
-        log("ALREADY_POSTED_TODAY: Skipping duplicate run cleanly.")
+        log("ALREADY_POSTED_TODAY: Skipping duplicate run cleanly (14h guard).")
         sys.exit(0)
     after_items, before_items = discover_vault()
     done = {h.get("source") for h in history if h.get("status") == "PASS"}
@@ -676,15 +786,16 @@ def prepare(dry_run, mode_req):
         notify("After folder queue empty. Drop new After photos/videos into Drive.")
         sys.exit(0)
 
-    day = ist_now().weekday()  # 5 = Saturday
+    day = ist_now().weekday()  # 1=Tue, 3=Thu, 5=Sat
     chosen = mode_req
     if chosen == "auto":
-        if day == 5 and after_vids and not dry_run:
+        # Thu & Sat -> Pro Edited Reel; Tue -> Pro OpenCV After Photo
+        if day in (3, 5) and after_vids:
             chosen = "reel"
-        elif after_imgs and (len(history) % 2 == 0 or not after_vids):
+        elif after_imgs:
             chosen = "after_photo"
         elif after_vids:
-            chosen = "video_frame"
+            chosen = "reel"
         else:
             chosen = "after_photo"
 
@@ -692,23 +803,35 @@ def prepare(dry_run, mode_req):
     prune_published()
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     media_kind, corner, src_name, score = "image", "none", "", 0.0
+    stage1_note = "ok"
     out_im = None
     out_name = ""
 
     if chosen == "reel" and after_vids:
-        after_vids.sort(key=lambda x: x[1])
-        fid, vid_name = after_vids[0]
-        vp = download_item(fid, vid_name)
-        out_name = "reel_latest.mp4"
-        if vp and transcode_reel(vp, Path("published") / out_name):
-            media_kind = "reel"
-            src_name = vid_name
-            log(
-                f"REEL_READY: {src_name} -> published/{out_name} "
-                f"({(Path('published') / out_name).stat().st_size // 1024} KB)"
-            )
+        vid_cands = []
+        for fid, vnm in after_vids[:6]:
+            vp = download_item(fid, vnm)
+            if vp:
+                vsc, vdur, vw, vh = score_video_candidate(vp)
+                if vsc > 0:
+                    vid_cands.append((vsc, vp, vnm))
+        vid_cands.sort(key=lambda x: x[0], reverse=True)
+        out_name = "preview_reel_v52.mp4" if dry_run else "reel_latest.mp4"
+        if vid_cands:
+            score, best_vp, best_vnm = vid_cands[0]
+            ok, note = transcode_reel(best_vp, Path("published") / out_name, hook_idx=len(history))
+            if ok:
+                media_kind = "reel"
+                src_name = best_vnm
+                corner = "top_left_safe"
+                stage1_note = note
+            else:
+                stage1_note = f"REEL_FALLBACK({note})"
+                log(f"REEL_FALLBACK: {note}; falling back to video_frame.")
+                chosen = "video_frame"
         else:
-            log("REEL_FALLBACK: Transcode failed/oversize; falling back to video_frame.")
+            stage1_note = "REEL_FALLBACK(no_valid_video)"
+            log("REEL_FALLBACK: No valid video candidate; falling back to video_frame.")
             chosen = "video_frame"
 
     if media_kind == "image":
@@ -760,7 +883,7 @@ def prepare(dry_run, mode_req):
         if out_im is None:
             sys.exit("FAIL: Could not prepare any valid After image or video frame.")
 
-        out_name = "preview_v5.jpg" if dry_run else f"ds_{ts}.jpg"
+        out_name = "preview_v52.jpg" if dry_run else f"ds_{ts}.jpg"
         out_im.save(Path("published") / out_name, "JPEG", quality=94, subsampling=0)
 
     rem = max(0, len(after_imgs) + len(after_vids) - (0 if dry_run else 1))
@@ -771,6 +894,7 @@ def prepare(dry_run, mode_req):
         "score": score,
         "corner": corner,
         "output": out_name,
+        "note": stage1_note,
         "caption": CAPTIONS[len(history) % len(CAPTIONS)],
         "remaining": rem,
         "dry_run": dry_run,
@@ -778,19 +902,31 @@ def prepare(dry_run, mode_req):
     Path("pending_meta.json").write_text(json.dumps(meta), encoding="utf-8")
     log(
         f"PREPARED | {meta['mode']} | SOURCE={src_name} | "
-        f"OUT=published/{out_name} | CORNER={corner} | QUEUE_LEFT={rem}"
+        f"OUT=published/{out_name} | CORNER={corner} | NOTE={stage1_note} | QUEUE_LEFT={rem}"
     )
 
 
-def wait_http_200(url):
-    for _ in range(12):
-        try:
-            if requests.get(url, timeout=15).status_code == 200:
-                return 200
-        except Exception:
-            pass
+def resolve_public_url(output_name, is_video=False):
+    """Prefer GitHub Pages (proper video/mp4 headers for Meta Reels) with raw.githubusercontent fallback."""
+    raw_url = f"https://raw.githubusercontent.com/{REPO}/main/published/{output_name}"
+    pages_url = f"{PAGES_BASE}/published/{output_name}"
+    min_bytes = 50_000 if is_video else 8_000
+
+    # Wait briefly for GitHub Pages deployment if video, then check raw URL
+    candidates = [pages_url, raw_url] if is_video else [raw_url, pages_url]
+    for attempt in range(12):
+        for u in candidates:
+            try:
+                r = requests.head(u, allow_redirects=True, timeout=15)
+                clen = int(r.headers.get("Content-Length", "0") or "0")
+                ctype = (r.headers.get("Content-Type") or "").lower()
+                if r.status_code == 200 and (clen == 0 or clen >= min_bytes):
+                    if not is_video or ("video" in ctype or "octet-stream" in ctype):
+                        return u, 200, ctype or "ok"
+            except Exception:
+                pass
         time.sleep(5)
-    return 0
+    return raw_url, 0, "timeout"
 
 
 def safe_err_text(payload):
@@ -808,9 +944,9 @@ def publish():
         log("No pending_meta.json; skipping publish.")
         return
     m = json.loads(Path("pending_meta.json").read_text(encoding="utf-8"))
-    url = f"https://raw.githubusercontent.com/{REPO}/main/published/{m['output']}"
+    is_vid = m.get("media_kind") == "reel"
+    url, code, ctype = resolve_public_url(m["output"], is_video=is_vid)
     blob = f"https://github.com/{REPO}/blob/main/published/{m['output']}"
-    code = wait_http_200(url)
     page_id = os.environ.get("META_PAGE_ID", "").strip()
     ig_id = os.environ.get("META_IG_USER_ID", "").strip()
     tok = os.environ.get("META_ACCESS_TOKEN", "").strip()
@@ -834,7 +970,7 @@ def publish():
         ig_info = ig.get("username", "").strip() if ig_ok else f"ERR({safe_err_text(ig)})"
         log(
             f"DRY_RUN REPORT | {env_diag} | MODE={m['mode']} | SOURCE={m['source']} | "
-            f"SCORE={m['score']} | CORNER={m['corner']} | HTTP={code} | BLOB={blob} | "
+            f"NOTE={m.get('note','ok')} | HTTP={code} ({ctype}) | CDN={url} | BLOB={blob} | "
             f"FB_AUTH={fb_info} | IG_AUTH={ig_info} | QUEUE_LEFT={m['remaining']}"
         )
         if code != 200 or not fb_ok or not ig_ok:
@@ -845,11 +981,11 @@ def publish():
         notify(f"FAIL HTTP {code} on {m['output']}")
         sys.exit(f"FAIL: URL HTTP {code}")
 
-    if m["media_kind"] == "reel":
+    if is_vid:
         fb_r = requests.post(
             f"{API}/{page_id}/videos",
             data={"file_url": url, "description": m["caption"], "access_token": tok},
-            timeout=60,
+            timeout=90,
         ).json()
         ig_c = requests.post(
             f"{API}/{ig_id}/media",
@@ -860,7 +996,7 @@ def publish():
                 "share_to_feed": "true",
                 "access_token": tok,
             },
-            timeout=60,
+            timeout=90,
         ).json()
     else:
         fb_r = requests.post(
@@ -877,10 +1013,12 @@ def publish():
     ig_p = {}
     if "id" in ig_c:
         cid = ig_c["id"]
-        for _ in range(24):
+        # Reels take slightly longer to process on Meta's servers (up to 3 min polling)
+        polls = 36 if is_vid else 24
+        for _ in range(polls):
             st = requests.get(
                 f"{API}/{cid}",
-                params={"fields": "status_code", "access_token": tok},
+                params={"fields": "status_code,status", "access_token": tok},
                 timeout=20,
             ).json()
             sc = st.get("status_code")
@@ -909,7 +1047,9 @@ def publish():
         "source": m["source"],
         "score": m["score"],
         "corner": m["corner"],
+        "note": m.get("note", "ok"),
         "http": code,
+        "cdn": url,
         "fb_id": fb_r.get("id"),
         "fb_err": None if fb_ok else safe_err_text(fb_r),
         "ig_id": ig_p.get("id"),
@@ -920,7 +1060,7 @@ def publish():
     hist.append(rec)
     save_history(hist)
     msg = (
-        f"LIVE | {m['mode']} | {m['source']} | "
+        f"LIVE | {m['mode']} | {m['source']} | NOTE={m.get('note','ok')} | "
         f"FB={'PASS ' + str(rec['fb_id']) if fb_ok else 'FAIL ' + str(rec['fb_err'])} | "
         f"IG={'PASS ' + str(rec['ig_id']) if ig_ok else 'FAIL ' + str(rec['ig_err'])} | "
         f"LEFT={m['remaining']}"
