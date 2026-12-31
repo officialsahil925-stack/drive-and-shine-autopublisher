@@ -88,5 +88,20 @@
     "ig_id": "18037497188681496",
     "ig_err": null,
     "status": "PASS"
+  },
+  {
+    "ts": "2026-12-31T13:33:59.462284+00:00",
+    "mode": "MONTAGE",
+    "source": "MONTAGE:VID-20261219-WA0008.mp4+VID-20261219-WA0009.mp4+VID-20261219-WA0011.mp4+VID-20261219-WA0005.mp4",
+    "score": 59.2,
+    "corner": "top_left_safe",
+    "note": "v61_1080x1920_5cuts_18.3s_10331KB",
+    "http": 200,
+    "cdn": "https://officialsahil925-stack.github.io/drive-and-shine-autopublisher/published/reel_latest.mp4",
+    "fb_id": "1506775787480796",
+    "fb_err": null,
+    "ig_id": "18236458108333370",
+    "ig_err": null,
+    "status": "PASS"
   }
 ]
