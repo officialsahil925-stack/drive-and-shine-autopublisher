@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drive &amp; Shine | Car &amp; Bike Detailing Studio — Balitikuri, Howrah</title>
-  <meta name="description" content="Precision dry car &amp; bike detailing in Balitikuri, Howrah. Bosch machine polishing, multi-stage rubbing &amp; scratch removal, interior deep cleaning, headlight restoration, 9H ceramic &amp; graphene coating. Call 6292070697." />
-  <meta name="theme-color" content="#0A0A0D" />
+  <title>Drive &amp; Shine | Flagship Dry Automotive Detailing Studio — Balitikuri, Howrah</title>
+  <meta name="description" content="Flagship dry car &amp; bike detailing studio in Balitikuri, Howrah. Multi-stage Bosch machine polishing, swirl &amp; scratch removal, interior deep cleaning, headlight restoration, 9H ceramic &amp; graphene coating. Call 6292070697." />
+  <meta name="theme-color" content="#07080B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": "Drive & Shine",
-    "description": "Dry automotive detailing, Bosch machine car & bike polishing, multi-stage rubbing, scratch removal, interior deep cleaning, headlight restoration, and 9H ceramic & graphene coating in Balitikuri, Howrah.",
+    "description": "Precision dry automotive detailing studio in Balitikuri, Howrah offering Bosch machine car and bike polishing, multi-stage rubbing, scratch removal, interior deep cleaning, headlight restoration, and 9H ceramic & graphene coating.",
     "url": "https://officialsahil925-stack.github.io/drive-and-shine-autopublisher/",
     "telephone": "+91-6292070697",
     "email": "officialdriveandshine@gmail.com",
@@ -27,425 +27,886 @@
       "postalCode": "711403",
       "addressCountry": "IN"
     },
-    "areaServed": ["Balitikuri", "Bankra", "Santragachi", "Liluah", "Dasnagar", "Howrah"],
+    "areaServed": ["Balitikuri", "Bankra", "Santragachi", "Liluah", "Dasnagar", "Shibpur", "Howrah"],
     "openingHours": "Mo-Su 09:00-20:00",
     "sameAs": ["https://www.instagram.com/driveandshine.studio/"]
   }
   </script>
   <style>
     :root {
-      --bg: #0A0A0D;
-      --surface: #121218;
-      --surface-2: #181820;
-      --gold: #D4AF37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.34);
-      --text: #F6F4EC;
-      --muted: #A9A7A0;
-      --border: rgba(255, 255, 255, 0.08);
-      --radius: 16px;
+      --bg: #07080B;
+      --bg-elev: #0E1016;
+      --card: rgba(17, 19, 26, 0.82);
+      --card-solid: #11131A;
+      --gold: #D4AF6A;
+      --gold-hi: #F1D799;
+      --gold-dim: rgba(212, 175, 106, 0.13);
+      --gold-line: rgba(212, 175, 106, 0.34);
+      --text: #F7F5EE;
+      --muted: #9FA3AE;
+      --line: rgba(255, 255, 255, 0.08);
+      --ok: #38D39F;
+      --warn: #F2A65A;
+      --r: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #191610 0%, var(--bg) 42%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(212, 175, 106, 0.14), transparent 62%),
+        radial-gradient(700px 440px at 8% 12%, rgba(212, 175, 106, 0.08), transparent 65%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
+      overflow-x: hidden;
+      padding-bottom: 88px;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 18px; }
+    button { font-family: inherit; }
 
-    /* Header */
+    /* Scroll Progress Bar */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+      z-index: 90; transition: width 0.08s linear;
+    }
+
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* Glass Header */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(10, 10, 13, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7, 8, 11, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 12px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.12rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold);
+    .nav-links { display: none; gap: 24px; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--gold-hi); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+      font-size: 0.72rem; font-weight: 600; color: var(--muted); white-space: nowrap;
     }
-    .brand-sub { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(56, 211, 159, 0.65);
+      animation: pulse 2s infinite;
+    }
+    .dot.closed { background: var(--warn); animation: none; box-shadow: none; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 211, 159, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(56, 211, 159, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 211, 159, 0); }
+    }
     .nav-cta {
-      background: var(--gold); color: #0A0A0D; font-weight: 700; font-size: 0.82rem;
-      padding: 9px 14px; border-radius: 999px; white-space: nowrap;
+      display: none;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #07080B; font-weight: 800; font-size: 0.8rem;
+      padding: 9px 16px; border-radius: 999px; letter-spacing: 0.02em;
     }
+    @media (min-width: 520px) { .nav-cta { display: inline-flex; } }
+
+    /* Motion Reveal System */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
 
     /* Hero */
-    .hero { padding: 34px 0 28px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
-    @media (min-width: 760px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; } }
-    .eyebrow {
+    .hero { padding: 34px 0 38px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 820px) {
+      .hero { padding: 54px 0 48px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 44px; }
+    }
+    .kicker {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--gold-soft); border: 1px solid var(--gold-border);
-      color: var(--gold); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      margin-bottom: 14px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--gold-dim); border: 1px solid var(--gold-line);
+      color: var(--gold-hi); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px;
     }
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.9rem, 5.5vw, 2.85rem); line-height: 1.15; margin-bottom: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 7vw, 4.15rem);
+      font-weight: 700; line-height: 1.04; letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
-    h1 span { color: var(--gold); }
-    .hero-desc { color: var(--muted); font-size: 0.96rem; margin-bottom: 20px; max-width: 540px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    h1 em {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--gold-hi), var(--gold));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 0.96rem; max-width: 530px; margin-bottom: 24px;
+    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 24px; }
     .btn {
+      position: relative; overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
-      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
+      padding: 14px 22px; border-radius: 13px; font-weight: 700; font-size: 0.9rem;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.16s var(--ease), border-color 0.2s ease, box-shadow 0.25s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(135deg, #E3C15A, #C29927); color: #0A0A0D; flex: 1 1 180px; }
-    .btn-outline { background: var(--surface); border-color: var(--gold-border); color: var(--text); flex: 1 1 150px; }
-    .trust-strip {
-      display: flex; flex-wrap: wrap; gap: 8px 16px;
-      font-size: 0.8rem; color: var(--muted);
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #07080B; flex: 1 1 190px;
+      box-shadow: 0 10px 28px rgba(212, 175, 106, 0.22);
     }
-    .trust-strip strong { color: var(--text); }
+    .btn-gold::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4.2s infinite;
+    }
+    @keyframes sheen {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.03); border-color: var(--gold-line);
+      color: var(--text); flex: 1 1 160px;
+    }
+    .btn-ghost:hover { border-color: var(--gold-hi); background: var(--gold-dim); }
 
-    .hero-card {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--gold-border); background: var(--surface);
-      aspect-ratio: 4 / 5; max-height: 440px; width: 100%;
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 18px; border-top: 1px solid var(--line);
     }
-    .hero-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-card-tag {
+    .metric strong {
+      display: block; font-size: 1.05rem; color: var(--gold-hi); font-weight: 800;
+    }
+    .metric span { font-size: 0.74rem; color: var(--muted); }
+
+    /* Hero Cinema Reel Card */
+    .cinema-frame {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--gold-line); background: #0B0C11;
+      aspect-ratio: 9 / 14; max-height: 520px; width: 100%; margin: 0 auto;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 106, 0.14);
+    }
+    .cinema-frame video, .cinema-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .cinema-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,8,11,0.35) 0%, transparent 32%, rgba(7,8,11,0.88) 100%);
+    }
+    .cinema-top {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .chip {
+      background: rgba(7, 8, 11, 0.74); backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-line); color: var(--gold-hi);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .mute-btn {
+      background: rgba(7, 8, 11, 0.76); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); color: var(--text);
+      font-size: 0.72rem; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+      cursor: pointer;
+    }
+    .cinema-bottom {
       position: absolute; left: 14px; right: 14px; bottom: 14px;
-      background: rgba(10, 10, 13, 0.84); backdrop-filter: blur(8px);
-      border: 1px solid var(--gold-border); border-radius: 12px; padding: 10px 14px;
+      background: rgba(11, 13, 18, 0.82); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 15px; padding: 12px 14px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .hero-card-tag small { display: block; color: var(--gold); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
-    .hero-card-tag span { font-size: 0.84rem; color: var(--text); font-weight: 600; }
+    .cinema-bottom small { display: block; color: var(--gold); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
+    .cinema-bottom span { font-size: 0.84rem; font-weight: 600; }
 
-    /* Sections */
-    section { padding: 30px 0; }
-    .sec-head { margin-bottom: 18px; }
-    .sec-kicker { color: var(--gold); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-    .sec-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4rem, 4vw, 1.9rem); }
-
-    /* Interactive INR Estimator */
-    .estimator {
-      background: linear-gradient(180deg, #14141B 0%, #101015 100%);
-      border: 1px solid var(--gold-border); border-radius: 20px; padding: 20px;
+    /* Marquee Trust Ribbon */
+    .ribbon {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015); overflow: hidden; padding: 13px 0;
+      margin: 8px 0 10px;
     }
-    .step-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
-    @media (min-width: 640px) { .pill-grid.four { grid-template-columns: repeat(4, 1fr); } }
+    .ribbon-track {
+      display: flex; gap: 36px; width: max-content;
+      animation: marquee 26s linear infinite;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .ribbon-track span { display: inline-flex; align-items: center; gap: 12px; }
+    .ribbon-track span::before { content: "◆"; color: var(--gold); font-size: 0.62rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Section Headings */
+    section { padding: 44px 0; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-tag {
+      color: var(--gold); font-size: 0.72rem; letter-spacing: 0.16em;
+      text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.65rem); font-weight: 700; line-height: 1.1;
+    }
+    .sec-desc { color: var(--muted); font-size: 0.9rem; margin-top: 8px; max-width: 580px; }
+
+    /* Interactive Before/After Draggable Slider */
+    .ba-shell {
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 820px) { .ba-shell { grid-template-columns: 1.15fr 0.85fr; gap: 30px; } }
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 20px;
+      overflow: hidden; border: 1px solid var(--gold-line); background: #0C0D12;
+      user-select: none; -webkit-user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    .ba-layer { position: absolute; inset: 0; }
+    .ba-layer img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .ba-before-wrap {
+      position: absolute; inset: 0; overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+    }
+    /* Optical haze/swirl simulation on the left half for clear visual demonstration */
+    .ba-before-wrap img {
+      filter: brightness(0.68) contrast(0.76) saturate(0.55) blur(1.2px);
+    }
+    .ba-swirl-veil {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        repeating-radial-gradient(circle at 38% 45%, rgba(255,255,255,0.06) 0 1px, transparent 1px 11px),
+        linear-gradient(125deg, rgba(20,20,24,0.34), rgba(160,150,130,0.12));
+    }
+    .ba-badge {
+      position: absolute; top: 14px; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(7, 8, 11, 0.78); backdrop-filter: blur(8px); border: 1px solid var(--line);
+      pointer-events: none;
+    }
+    .ba-badge.left { left: 14px; color: #D7D4CC; }
+    .ba-badge.right { right: 14px; color: var(--gold-hi); border-color: var(--gold-line); }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--gold-hi); transform: translateX(-50%); pointer-events: none;
+      box-shadow: 0 0 16px rgba(212, 175, 106, 0.8);
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: #07080B; display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6); pointer-events: none;
+    }
+    .ba-notes {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+      display: grid; gap: 14px;
+    }
+    .ba-point { display: flex; gap: 12px; align-items: flex-start; }
+    .ba-num {
+      flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--gold-dim);
+      border: 1px solid var(--gold-line); color: var(--gold-hi); font-size: 0.74rem; font-weight: 800;
+      display: grid; place-items: center; margin-top: 2px;
+    }
+    .ba-point strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .ba-point span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Vehicle + Paint Condition Smart INR Configurator */
+    .config-box {
+      background: linear-gradient(180deg, rgba(20, 22, 30, 0.92), rgba(11, 12, 17, 0.96));
+      border: 1px solid var(--gold-line); border-radius: 24px; padding: 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cfg-label {
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.13em;
+      color: var(--gold); font-weight: 800; margin-bottom: 10px;
+    }
+    .pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 20px; }
+    @media (min-width: 660px) { .pill-row.four { grid-template-columns: repeat(4, 1fr); } }
     .pill {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 10px; border-radius: 12px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; text-align: center; transition: all 0.15s ease;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); color: var(--text);
+      padding: 12px 11px; border-radius: 13px; text-align: left; cursor: pointer;
+      transition: all 0.18s var(--ease);
     }
-    .pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-    .quote-box {
-      background: #0B0B0F; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 12px;
+    .pill strong { display: block; font-size: 0.84rem; font-weight: 700; }
+    .pill small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .pill.active {
+      background: var(--gold-dim); border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 106, 0.35);
     }
-    @media (min-width: 640px) {
-      .quote-box { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
-    .quote-price { font-size: 1.55rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
-    .quote-meta { font-size: 0.82rem; color: var(--muted); }
+    .pill.active strong { color: var(--gold-hi); }
 
-    /* Services Grid */
-    .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px;
+    .quote-panel {
+      background: #07080B; border: 1px solid var(--gold-line); border-radius: 16px; padding: 18px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-    .card h3 { font-size: 1.02rem; color: var(--text); }
-    .badge-price { font-size: 0.78rem; font-weight: 700; color: var(--gold); background: var(--gold-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-    .card p { font-size: 0.86rem; color: var(--muted); }
+    @media (min-width: 720px) { .quote-panel { grid-template-columns: 1.25fr 0.75fr; } }
+    .rec-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.11em;
+      text-transform: uppercase; color: #07080B; background: var(--gold);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .q-pkg { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
+    .q-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.45rem); font-weight: 700; color: var(--gold-hi); line-height: 1.08;
+    }
+    .q-meta { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
 
-    /* Studio Standards */
-    .standards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 720px) { .standards { grid-template-columns: repeat(4, 1fr); } }
-    .std-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    /* 4-Stage Craft Timeline */
+    .timeline { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .timeline { grid-template-columns: repeat(4, 1fr); } }
+    .step-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+      padding: 18px; position: relative; transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
-    .std-item strong { display: block; color: var(--gold); font-size: 0.92rem; margin-bottom: 4px; }
-    .std-item span { font-size: 0.79rem; color: var(--muted); }
+    .step-card:hover { border-color: var(--gold-line); transform: translateY(-3px); }
+    .step-no {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.82rem; color: var(--muted); }
 
-    /* Location Card */
-    .loc-box {
-      background: var(--surface); border: 1px solid var(--gold-border); border-radius: 20px; padding: 20px;
-      display: grid; grid-template-columns: 1fr; gap: 16px;
+    /* Services Bento */
+    .bento { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+    .svc {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.2s ease;
     }
-    @media (min-width: 720px) { .loc-box { grid-template-columns: 1.2fr 0.8fr; align-items: center; } }
-    .loc-list { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+    .svc:hover { border-color: var(--gold-line); }
+    .svc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .svc h3 { font-size: 1.02rem; }
+    .svc-pill {
+      font-size: 0.74rem; font-weight: 700; color: var(--gold-hi);
+      background: var(--gold-dim); border: 1px solid var(--gold-line);
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .svc p { font-size: 0.85rem; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 15px 18px; transition: border-color 0.2s ease;
+    }
+    details[open] { border-color: var(--gold-line); }
+    summary {
+      list-style: none; cursor: pointer; font-weight: 700; font-size: 0.92rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.2rem; font-weight: 600; }
+    details[open] summary::after { content: "−"; }
+    details p { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+
+    /* Location & Footer */
+    .loc-card {
+      background: linear-gradient(145deg, #12141D, #0B0C11);
+      border: 1px solid var(--gold-line); border-radius: 22px; padding: 24px;
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 760px) { .loc-card { grid-template-columns: 1.25fr 0.75fr; } }
+    .loc-list { list-style: none; display: grid; gap: 9px; font-size: 0.88rem; color: var(--muted); }
     .loc-list strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--line); padding: 26px 0 18px;
+      font-size: 0.78rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
 
-    /* Sticky Bottom Mobile Action Bar */
-    .sticky-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: rgba(10, 10, 13, 0.95); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--gold-border); padding: 10px 14px;
-      display: flex; gap: 10px;
+    /* Mobile Sticky Dock */
+    .dock {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70;
+      background: rgba(11, 13, 18, 0.92); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-line); border-radius: 16px; padding: 8px;
+      display: flex; gap: 8px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
     }
-    .sticky-bar a {
-      flex: 1; text-align: center; padding: 12px 10px; border-radius: 12px;
-      font-weight: 700; font-size: 0.88rem;
+    .dock a {
+      flex: 1; text-align: center; padding: 12px 10px; border-radius: 11px;
+      font-weight: 800; font-size: 0.84rem;
     }
-    .sticky-call { background: var(--surface-2); border: 1px solid var(--gold-border); color: var(--text); }
-    .sticky-wa { background: linear-gradient(135deg, #E3C15A, #C29927); color: #0A0A0D; }
-    @media (min-width: 760px) { .sticky-bar { display: none; } body { padding-bottom: 24px; } }
+    .dock-call { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--text); }
+    .dock-wa { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #07080B; }
+    @media (min-width: 820px) { .dock { display: none; } body { padding-bottom: 24px; } }
   </style>
 </head>
 <body>
+  <div class="scroll-bar" id="scroll-bar"></div>
+
   <header>
-    <div class="container nav">
-      <a href="#" class="brand" aria-label="Drive & Shine Home">
-        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#121218" stroke="#D4AF37" stroke-width="2.2"/>
-          <path d="M12 37C17 28 24 23 35 23C43 23 49 27 53 33C46 31 38 30 30 31C22 32 16 34 12 37Z" fill="#D4AF37"/>
-          <path d="M15 41H49" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M46 16L48 21L53 23L48 25L46 30L44 25L39 23L44 21L46 16Z" fill="#F6E299"/>
+    <div class="wrap nav">
+      <a href="#" aria-label="Drive & Shine Home" style="display:flex;align-items:center;">
+        <!-- Adaptive Transparent Vector Brand Mark (Zero solid background box) -->
+        <svg width="206" height="44" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drive & Shine">
+          <path d="M8 46C18 29 34 21 56 21C74 21 88 28 98 39C82 34 65 33 47 34C31 35 18 39 8 46Z" fill="url(#g1)"/>
+          <path d="M12 52H92" stroke="#D4AF6A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M84 12L87 19L94 22L87 25L84 32L81 25L74 22L81 19L84 12Z" fill="#F1D799"/>
+          <text x="110" y="38" fill="#F7F5EE" font-family="'Cormorant Garamond', Georgia, serif" font-size="27" font-weight="700" letter-spacing="2.2">DRIVE &amp; SHINE</text>
+          <text x="111" y="56" fill="#D4AF6A" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.2">BALITIKURI &bull; HOWRAH</text>
+          <defs>
+            <linearGradient id="g1" x1="8" y1="21" x2="98" y2="46" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F1D799"/>
+              <stop offset="1" stop-color="#B98E3E"/>
+            </linearGradient>
+          </defs>
         </svg>
-        <div>
-          <div class="brand-title">DRIVE &amp; SHINE</div>
-          <div class="brand-sub">Balitikuri, Howrah</div>
-        </div>
       </a>
-      <a class="nav-cta" href="tel:+916292070697">Call 6292070697</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#proof">Gloss Proof</a>
+        <a href="#configurator">INR Quote</a>
+        <a href="#craft">Process</a>
+        <a href="#services">Services</a>
+        <a href="#visit">Location</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="live-pill" id="ist-status">
+          <span class="dot" id="ist-dot"></span>
+          <span id="ist-text">Open Till 8 PM</span>
+        </div>
+        <a class="nav-cta" href="tel:+916292070697">62920 70697</a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Dry Automotive Detailing Studio &bull; Howrah</div>
-          <h1>Mirror-Deep Gloss &amp; <span>Precision Paint Correction</span></h1>
-          <p class="hero-desc">
-            Multi-stage Bosch machine polishing, swirl &amp; scratch removal, car interior deep cleaning, headlight restoration, and 9H ceramic &amp; graphene protection — strictly dry studio detailing with clear-coat safety.
+      <div class="wrap hero-grid">
+        <div class="reveal in">
+          <div class="kicker">Dry Detailing Studio &bull; Sekh Para, Balitikuri</div>
+          <h1>Precision Paint Correction. <em>Liquid Mirror Gloss.</em></h1>
+          <p class="hero-sub">
+            Strictly dry automotive detailing crafted with Bosch rotary &amp; dual-action machines and genuine 3M &amp; Waxpol grade compounds. We restore factory paint depth — never hiding swirl marks under 7-day roadside wax.
           </p>
-          <div class="cta-row">
-            <a class="btn btn-gold" href="#estimator">Get Instant INR Quote</a>
-            <a class="btn btn-outline" href="https://wa.me/916292070697?text=Hi%20Drive%20%26%20Shine%2C%20I%20want%20to%20book%20a%20paint%20inspection%20in%20Balitikuri." target="_blank" rel="noopener">WhatsApp Booking</a>
+          <div class="cta-group">
+            <a class="btn btn-gold" href="#configurator">Configure Your INR Quote</a>
+            <a class="btn btn-ghost" href="https://wa.me/916292070697?text=Hi%20Drive%20%26%20Shine%2C%20I%20want%20to%20book%20a%202-minute%20free%20paint%20inspection%20in%20Balitikuri." target="_blank" rel="noopener">Book Free Inspection</a>
           </div>
-          <div class="trust-strip">
-            <span><strong>Bike Polishing:</strong> From &#8377;399</span>
-            <span><strong>Hours:</strong> Mon–Sun, 9 AM – 8 PM</span>
-            <span><strong>Payments:</strong> UPI / GPay / Cash</span>
+          <div class="metrics">
+            <div class="metric">
+              <strong>From &#8377;399</strong>
+              <span>Bike Machine Polish</span>
+            </div>
+            <div class="metric">
+              <strong>Bosch + 3M</strong>
+              <span>Clear-Coat Safe Craft</span>
+            </div>
+            <div class="metric">
+              <strong>9 AM – 8 PM</strong>
+              <span>Open All 7 Days</span>
+            </div>
           </div>
         </div>
-        <div class="hero-card">
-          <img src="./published/preview_v5.jpg" alt="Drive & Shine Balitikuri mirror-gloss detailing finish" loading="eager" onerror="this.style.display='none'" />
-          <div class="hero-card-tag">
-            <div>
-              <small>Verified Studio Finish</small>
-              <span>Bosch Equipment &bull; 3M &amp; Waxpol Grade</span>
+
+        <div class="reveal d2 in">
+          <div class="cinema-frame">
+            <video id="hero-reel" autoplay muted loop playsinline poster="./published/preview_v5.jpg">
+              <source src="./published/reel_latest.mp4" type="video/mp4" />
+            </video>
+            <div class="cinema-vignette"></div>
+            <div class="cinema-top">
+              <span class="chip">Live Studio Reel</span>
+              <button type="button" class="mute-btn" id="mute-toggle" aria-label="Toggle studio reel audio">Sound Off</button>
             </div>
-            <span style="color:#D4AF37;">&#9733; 5.0</span>
+            <div class="cinema-bottom">
+              <div>
+                <small>Actual Balitikuri Studio Work</small>
+                <span>5-Stage Gloss &amp; Reflection Check</span>
+              </div>
+              <span style="color:var(--gold-hi);font-weight:800;">5.0 &#9733;</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="estimator">
-      <div class="sec-head">
-        <div class="sec-kicker">Transparent Pricing</div>
-        <h2 class="sec-title">Instant INR Rate Estimator</h2>
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Bosch Machine Polishing</span>
+        <span>Multi-Stage Scratch &amp; Swirl Removal</span>
+        <span>Bike Polishing From &#8377;399</span>
+        <span>Car Interior Deep Vacuum Cleaning</span>
+        <span>Headlight Lens Restoration</span>
+        <span>9H Ceramic &amp; Graphene Shield</span>
+        <span>Strictly Dry Studio Detailing</span>
+        <span>Balitikuri &bull; Bankra &bull; Santragachi &bull; Liluah</span>
+        <span>Bosch Machine Polishing</span>
+        <span>Multi-Stage Scratch &amp; Swirl Removal</span>
+        <span>Bike Polishing From &#8377;399</span>
+        <span>Car Interior Deep Vacuum Cleaning</span>
+        <span>Headlight Lens Restoration</span>
+        <span>9H Ceramic &amp; Graphene Shield</span>
+        <span>Strictly Dry Studio Detailing</span>
+        <span>Balitikuri &bull; Bankra &bull; Santragachi &bull; Liluah</span>
       </div>
-      <div class="estimator">
-        <div class="step-label">1. Select Your Vehicle</div>
-        <div class="pill-grid four" id="veh-grid">
-          <button type="button" class="pill active" data-veh="bike">Bike / Scooter</button>
-          <button type="button" class="pill" data-veh="hatch">Hatchback</button>
-          <button type="button" class="pill" data-veh="sedan">Sedan</button>
-          <button type="button" class="pill" data-veh="suv">SUV / 7-Seater</button>
+    </div>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-tag">Interactive Surface Comparison</div>
+          <h2 class="sec-title">Drag to Inspect Mirror Clarity</h2>
+          <p class="sec-desc">Slide left or right to compare typical dull oxidation &amp; swirl haze against an actual Drive &amp; Shine Balitikuri studio-corrected finish.</p>
         </div>
 
-        <div class="step-label">2. Select Detailing Service</div>
-        <div class="pill-grid" id="svc-grid">
-          <button type="button" class="pill active" data-svc="polish">Machine Polishing &amp; Gloss</button>
-          <button type="button" class="pill" data-svc="rubbing">Rubbing &amp; Scratch Removal</button>
-          <button type="button" class="pill" data-svc="interior">Interior Deep Cleaning</button>
-          <button type="button" class="pill" data-svc="headlight">Headlight Restoration</button>
-          <button type="button" class="pill" data-svc="ceramic">9H Ceramic / Graphene</button>
-        </div>
-
-        <div class="quote-box">
-          <div>
-            <div class="quote-meta" id="q-title">Bike / Scooter &bull; Machine Polishing &amp; Gloss</div>
-            <div class="quote-price" id="q-price">&#8377;399 – &#8377;699</div>
-            <div class="quote-meta" id="q-note">Est. time: 45–60 mins &bull; Final quote confirmed after 2-min free inspection</div>
+        <div class="ba-shell">
+          <div class="ba-stage reveal" id="ba-stage" role="slider" aria-label="Before and after gloss comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <div class="ba-layer">
+              <img src="./published/preview_v5.jpg" alt="Drive & Shine actual mirror gloss studio finish" />
+            </div>
+            <div class="ba-before-wrap" id="ba-before">
+              <img src="./published/preview_v5.jpg" alt="Simulated oxidized hazy paint comparison" />
+              <div class="ba-swirl-veil"></div>
+            </div>
+            <span class="ba-badge left">Dull Haze (Simulated)</span>
+            <span class="ba-badge right">Actual Studio Gloss</span>
+            <div class="ba-divider" id="ba-divider"></div>
+            <div class="ba-knob" id="ba-knob">&#8596;</div>
           </div>
-          <a id="q-wa-btn" class="btn btn-gold" style="flex:0 0 auto;" target="_blank" rel="noopener" href="https://wa.me/916292070697">
-            Book This Slot on WhatsApp
-          </a>
+
+          <div class="ba-notes reveal d1">
+            <div class="ba-point">
+              <div class="ba-num">01</div>
+              <div>
+                <strong>Zero Repaint Needed for Light Scratches</strong>
+                <span>Controlled compounding levels clear-coat defects while preserving your original factory paint and resale value.</span>
+              </div>
+            </div>
+            <div class="ba-point">
+              <div class="ba-num">02</div>
+              <div>
+                <strong>Zero Greasy Dashboard Oils</strong>
+                <span>Interior deep cleaning uses dry extraction and non-greasy matte conditioning — fresh, clean, never sticky.</span>
+              </div>
+            </div>
+            <div class="ba-point">
+              <div class="ba-num">03</div>
+              <div>
+                <strong>2-Minute Honest Paint Check</strong>
+                <span>We inspect your vehicle under studio light before quoting — transparent INR tiers with zero surprise charges.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="configurator">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-tag">Condition-Based INR Estimator</div>
+          <h2 class="sec-title">Get Your Exact Studio Recommendation</h2>
+        </div>
+
+        <div class="config-box reveal">
+          <div class="cfg-label">Step 1 — Select Vehicle Size</div>
+          <div class="pill-row four" id="veh-row">
+            <button type="button" class="pill active" data-veh="bike"><strong>Bike / Scooter</strong><small>2-Wheelers</small></button>
+            <button type="button" class="pill" data-veh="hatch"><strong>Hatchback</strong><small>Swift, i20, Baleno</small></button>
+            <button type="button" class="pill" data-veh="sedan"><strong>Sedan</strong><small>City, Dzire, Verna</small></button>
+            <button type="button" class="pill" data-veh="suv"><strong>SUV / 7-Seater</strong><small>Creta, Scorpio, Innova</small></button>
+          </div>
+
+          <div class="cfg-label">Step 2 — Current Condition / Goal</div>
+          <div class="pill-row" id="cond-row">
+            <button type="button" class="pill active" data-cond="dull"><strong>Dull Paint &amp; Light Swirls</strong><small>Restore deep showroom gloss</small></button>
+            <button type="button" class="pill" data-cond="scratch"><strong>Visible Scratches &amp; Oxidation</strong><small>Multi-stage Bosch rubbing</small></button>
+            <button type="button" class="pill" data-cond="cabin"><strong>Dusty Cabin / Yellow Headlights</strong><small>Deep interior or lens clarity</small></button>
+            <button type="button" class="pill" data-cond="shield"><strong>Long-Term Paint Protection</strong><small>9H Ceramic / Graphene / PPF</small></button>
+          </div>
+
+          <div class="quote-panel">
+            <div>
+              <span class="rec-tag">Recommended Package</span>
+              <div class="q-pkg" id="q-pkg">Bike / Scooter &bull; Signature Machine Gloss Polish</div>
+              <div class="q-price" id="q-price">&#8377;399 – &#8377;699</div>
+              <div class="q-meta" id="q-meta">Turnaround: 45–60 mins &bull; Includes 3M/Waxpol grade machine gloss &amp; swirl reduction.</div>
+            </div>
+            <div style="display:grid;gap:9px;">
+              <a class="btn btn-gold" id="q-wa" target="_blank" rel="noopener" href="https://wa.me/916292070697">Lock Slot on WhatsApp</a>
+              <a class="btn btn-ghost" href="tel:+916292070697">Call Studio: 62920 70697</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-tag">The Drive &amp; Shine Method</div>
+          <h2 class="sec-title">4-Stage Dry Studio Craft</h2>
+        </div>
+        <div class="timeline">
+          <div class="step-card reveal">
+            <div class="step-no">01</div>
+            <h3>Paint &amp; Clear-Coat Audit</h3>
+            <p>We check swirl depth, oxidation, and scratch severity under studio light to pick the safest pad and compound.</p>
+          </div>
+          <div class="step-card reveal d1">
+            <div class="step-no">02</div>
+            <h3>Bosch Machine Correction</h3>
+            <p>Controlled multi-stage rubbing levels fine scratches and dull haze without burning edges or thinning clear coat.</p>
+          </div>
+          <div class="step-card reveal d2">
+            <div class="step-no">03</div>
+            <h3>Mirror Gloss Refinement</h3>
+            <p>Fine finishing polish with 3M &amp; Waxpol grade compounds brings out rich wet-look depth and crisp reflections.</p>
+          </div>
+          <div class="step-card reveal d3">
+            <div class="step-no">04</div>
+            <h3>Shield &amp; Final Delivery</h3>
+            <p>Optional 9H Ceramic / Graphene lock, followed by a full panel-by-panel reflection check with you before handover.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="services">
-      <div class="sec-head">
-        <div class="sec-kicker">Specialized Dry Detailing</div>
-        <h2 class="sec-title">Studio Services</h2>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-top">
-            <h3>Bike &amp; Scooter Polishing</h3>
-            <span class="badge-price">From &#8377;399</span>
-          </div>
-          <p>Deep gloss machine polishing, swirl-mark reduction, and dull tank restoration using genuine 3M &amp; Waxpol grade compounds.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Car Rubbing &amp; Scratch Removal</h3>
-            <span class="badge-price">Multi-Stage</span>
-          </div>
-          <p>Controlled Bosch rotary/DA paint correction to remove oxidation, haze, and fine scratches before you ever consider repainting.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Car Interior Deep Cleaning</h3>
-            <span class="badge-price">Full Cabin</span>
-          </div>
-          <p>Deep vacuum extraction, fabric/leather seat cleaning, carpet &amp; roof lining refresh, and clean non-greasy dashboard conditioning.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Headlight Restoration</h3>
-            <span class="badge-price">Clear Beam</span>
-          </div>
-          <p>Multi-stage lens sanding and machine compounding to turn yellow, foggy headlights crystal clear for safer night driving.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>9H Ceramic, Graphene &amp; PPF</h3>
-            <span class="badge-price">Long-Term Shield</span>
-          </div>
-          <p>Full paint preparation followed by hydrophobic 9H ceramic, graphene coating, or PPF for lasting gloss and UV resistance.</p>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>Strict Dry-Studio Focus</h3>
-            <span class="badge-price">Zero Shortcuts</span>
-          </div>
-          <p>We focus 100% on machine polishing, paint correction, and cabin detailing (no roadside foam/pressure washing) so every panel gets full craft.</p>
-        </article>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-tag">Specialized Catalog</div>
+          <h2 class="sec-title">Dedicated Dry Detailing Services</h2>
+        </div>
+        <div class="bento">
+          <article class="svc reveal">
+            <div class="svc-top"><h3>Bike &amp; Scooter Polishing</h3><span class="svc-pill">From &#8377;399</span></div>
+            <p>Deep gloss machine polishing for tank, fairing, and painted panels to remove daily dust haze and micro-swirls.</p>
+          </article>
+          <article class="svc reveal d1">
+            <div class="svc-top"><h3>Car Rubbing &amp; Scratch Removal</h3><span class="svc-pill">Multi-Stage</span></div>
+            <p>Precision Bosch compounding to clear oxidation, parking scuffs, and swirl marks while keeping factory paint intact.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-top"><h3>Car Interior Deep Cleaning</h3><span class="svc-pill">Full Cabin</span></div>
+            <p>High-suction deep vacuum extraction, seat &amp; carpet refresh, roof lining care, and matte non-greasy dashboard detailing.</p>
+          </article>
+          <article class="svc reveal d1">
+            <div class="svc-top"><h3>Headlight Restoration</h3><span class="svc-pill">Night Safety</span></div>
+            <p>Multi-stage lens sanding and polishing to remove yellow fogging and bring back sharp headlight beam throw.</p>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-top"><h3>9H Ceramic, Graphene &amp; Teflon</h3><span class="svc-pill">Hydrophobic</span></div>
+            <p>Full paint prep followed by high-gloss hydrophobic coating for easier cleaning, UV protection, and long-lasting depth.</p>
+          </article>
+          <article class="svc reveal d1">
+            <div class="svc-top"><h3>Strict Dry-Studio Standard</h3><span class="svc-pill">No Foam Wash</span></div>
+            <p>We do not run roadside water or foam washing — 100% of our bay time is dedicated to paint correction and cabin craft.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section>
-      <div class="standards">
-        <div class="std-item"><strong>Bosch Machines</strong><span>Controlled machine polishing &amp; compounding</span></div>
-        <div class="std-item"><strong>3M &amp; Waxpol Grade</strong><span>Genuine clear-coat safe compounds</span></div>
-        <div class="std-item"><strong>Free 2-Min Check</strong><span>Honest paint inspection before quoting</span></div>
-        <div class="std-item"><strong>Walk-Ins Welcome</strong><span>Open all 7 days, 9 AM – 8 PM</span></div>
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-tag">Quick Clarity</div>
+          <h2 class="sec-title">Common Questions</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Do you offer water car wash or foam wash?</summary>
+            <p>No. Drive &amp; Shine is strictly a dry automotive detailing studio focused on machine polishing, multi-stage rubbing, scratch removal, interior deep cleaning, headlight restoration, and ceramic/graphene coating.</p>
+          </details>
+          <details>
+            <summary>How is Bosch machine polishing different from roadside polish?</summary>
+            <p>Roadside hand wax only coats the top surface temporarily and washes away within days. Our Bosch machine polishing levels actual clear-coat haze and swirl marks using genuine 3M &amp; Waxpol grade compounds for lasting depth.</p>
+          </details>
+          <details>
+            <summary>Do I need a prior appointment before visiting Balitikuri?</summary>
+            <p>Walk-ins are welcome every day between 9:00 AM and 8:00 PM at Sekh para, near HP Petrol Pump, Balitikuri. Sending a quick WhatsApp message on 6292070697 ensures zero wait time.</p>
+          </details>
+          <details>
+            <summary>Which payment methods are accepted?</summary>
+            <p>We accept UPI (Google Pay, PhonePe, Paytm) and Cash.</p>
+          </details>
+        </div>
       </div>
     </section>
 
     <section id="visit">
-      <div class="sec-head">
-        <div class="sec-kicker">Visit The Studio</div>
-        <h2 class="sec-title">Balitikuri, Howrah Location</h2>
-      </div>
-      <div class="loc-box">
-        <ul class="loc-list">
-          <li><strong>Address:</strong> Sekh para, Balitikuri, Near HP Petrol Pump, Howrah, West Bengal 711403</li>
-          <li><strong>Service Areas:</strong> Balitikuri, Bankra, Santragachi, Liluah, Dasnagar, Shibpur &amp; Howrah</li>
-          <li><strong>Hours:</strong> Monday – Sunday, 9:00 AM – 8:00 PM</li>
-          <li><strong>Phone / WhatsApp:</strong> <a href="tel:+916292070697" style="color:#D4AF37;">+91 62920 70697</a></li>
-          <li><strong>Instagram:</strong> <a href="https://www.instagram.com/driveandshine.studio/" target="_blank" rel="noopener" style="color:#D4AF37;">@driveandshine.studio</a></li>
-        </ul>
-        <div class="cta-row" style="margin-bottom:0;">
-          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Drive+%26+Shine+Sekh+para+Balitikuri+Howrah+711403" target="_blank" rel="noopener">Open in Google Maps</a>
-          <a class="btn btn-outline" href="tel:+916292070697">Call Now</a>
+      <div class="wrap">
+        <div class="loc-card reveal">
+          <div>
+            <div class="sec-tag">Visit The Studio</div>
+            <h2 class="sec-title" style="margin-bottom:14px;">Balitikuri, Howrah</h2>
+            <ul class="loc-list">
+              <li><strong>Address:</strong> Sekh para, Balitikuri, Near HP Petrol Pump, Howrah, West Bengal 711403</li>
+              <li><strong>Serving:</strong> Balitikuri, Bankra, Santragachi, Liluah, Dasnagar, Shibpur &amp; Howrah</li>
+              <li><strong>Hours:</strong> Monday – Sunday, 9:00 AM – 8:00 PM IST</li>
+              <li><strong>Call / WhatsApp:</strong> <a href="tel:+916292070697" style="color:var(--gold-hi);font-weight:700;">+91 62920 70697</a></li>
+              <li><strong>Instagram:</strong> <a href="https://www.instagram.com/driveandshine.studio/" target="_blank" rel="noopener" style="color:var(--gold-hi);font-weight:700;">@driveandshine.studio</a></li>
+            </ul>
+          </div>
+          <div style="display:grid;gap:10px;">
+            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Drive+%26+Shine+Sekh+para+Balitikuri+Howrah+711403" target="_blank" rel="noopener">Get Google Maps Directions</a>
+            <a class="btn btn-ghost" href="https://wa.me/916292070697?text=Hi%20Drive%20%26%20Shine%2C%20please%20share%20your%20exact%20Balitikuri%20studio%20location." target="_blank" rel="noopener">WhatsApp Location Pin</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="sticky-bar">
-    <a class="sticky-call" href="tel:+916292070697">Call 6292070697</a>
-    <a class="sticky-wa" href="https://wa.me/916292070697?text=Hi%20Drive%20%26%20Shine%2C%20I%20want%20to%20book%20a%20detailing%20slot." target="_blank" rel="noopener">WhatsApp Quote</a>
+  <div class="wrap">
+    <footer>
+      <span>&copy; 2026–2027 Drive &amp; Shine, Balitikuri, Howrah. Dry Automotive Detailing Studio.</span>
+      <span>Phone: 6292070697 &bull; officialdriveandshine@gmail.com</span>
+    </footer>
+  </div>
+
+  <div class="dock">
+    <a class="dock-call" href="tel:+916292070697">Call 62920 70697</a>
+    <a class="dock-wa" href="https://wa.me/916292070697?text=Hi%20Drive%20%26%20Shine%2C%20I%20want%20to%20book%20a%20detailing%20slot." target="_blank" rel="noopener">WhatsApp Booking</a>
   </div>
 
   <script>
-    const RATES = {
+    /* 1. Scroll Progress + Reveal Choreography */
+    const bar = document.getElementById("scroll-bar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    /* 2. Live IST Operating Hours Status (9:00 AM - 8:00 PM IST) */
+    (function updateISTStatus() {
+      const now = new Date();
+      const istMins = ((now.getUTCHours() * 60 + now.getUTCMinutes() + 330) % 1440);
+      const isOpen = istMins >= 540 && istMins < 1200;
+      const dot = document.getElementById("ist-dot");
+      const txt = document.getElementById("ist-text");
+      if (isOpen) {
+        dot.classList.remove("closed");
+        txt.textContent = "Open Now • Till 8 PM";
+      } else {
+        dot.classList.add("closed");
+        txt.textContent = "Opens 9 AM IST";
+      }
+    })();
+
+    /* 3. Studio Reel Audio Toggle */
+    const reel = document.getElementById("hero-reel");
+    const muteBtn = document.getElementById("mute-toggle");
+    if (reel && muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        reel.muted = !reel.muted;
+        muteBtn.textContent = reel.muted ? "Sound Off" : "Sound On";
+        if (!reel.muted) { reel.play().catch(() => {}); }
+      });
+    }
+
+    /* 4. Touch-Ready Draggable Before/After Slider */
+    const stage = document.getElementById("ba-stage");
+    const beforeWrap = document.getElementById("ba-before");
+    const divider = document.getElementById("ba-divider");
+    const knob = document.getElementById("ba-knob");
+    let dragging = false, baVal = 50;
+
+    function setSlider(pct) {
+      baVal = Math.max(6, Math.min(94, pct));
+      beforeWrap.style.clipPath = `inset(0 ${100 - baVal}% 0 0)`;
+      divider.style.left = baVal + "%";
+      knob.style.left = baVal + "%";
+      stage.setAttribute("aria-valuenow", String(Math.round(baVal)));
+    }
+    function handleMove(clientX) {
+      const rect = stage.getBoundingClientRect();
+      setSlider(((clientX - rect.left) / rect.width) * 100);
+    }
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      handleMove(e.clientX);
+    });
+    stage.addEventListener("pointermove", (e) => { if (dragging) handleMove(e.clientX); });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    stage.addEventListener("pointercancel", () => { dragging = false; });
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") setSlider(baVal - 5);
+      if (e.key === "ArrowRight") setSlider(baVal + 5);
+    });
+
+    /* 5. Smart Vehicle + Paint Condition INR Configurator */
+    const MATRIX = {
       bike: {
-        label: "Bike / Scooter",
-        polish: ["₹399 – ₹699", "45–60 mins • Mirror gloss machine polish"],
-        rubbing: ["₹599 – ₹999", "60–90 mins • Tank & panel swirl/scratch removal"],
-        interior: ["N/A (Car Service)", "Select Hatchback, Sedan, or SUV for cabin detailing"],
-        headlight: ["₹299 – ₹499", "30 mins • Visor / headlight clarity polish"],
-        ceramic: ["₹2,499 – ₹4,499", "1 day • Paint prep + 9H ceramic/graphene protection"]
+        name: "Bike / Scooter",
+        dull: ["Signature Machine Gloss Polish", "₹399 – ₹699", "45–60 mins • 3M/Waxpol grade deep gloss & swirl reduction"],
+        scratch: ["Multi-Stage Tank & Panel Rubbing", "₹599 – ₹999", "60–90 mins • Bosch machine scratch & oxidation correction"],
+        cabin: ["Headlight & Visor Clarity Restoration", "₹299 – ₹499", "30–45 mins • Removes yellowing & cloudiness for clearer night beam"],
+        shield: ["Bike 9H Ceramic / Graphene Shield", "₹2,499 – ₹4,499", "1 day • Full paint prep + hydrophobic UV protection"]
       },
       hatch: {
-        label: "Hatchback",
-        polish: ["₹1,499 – ₹2,199", "2–3 hrs • Deep gloss machine polish"],
-        rubbing: ["₹2,199 – ₹3,299", "3–4 hrs • Multi-stage Bosch rubbing & scratch reduction"],
-        interior: ["₹1,199 – ₹1,799", "2–3 hrs • Full vacuum, seats, carpet, roof & dashboard"],
-        headlight: ["₹699 – ₹1,099", "45–60 mins • Both headlights restored to clear beam"],
-        ceramic: ["₹7,999 – ₹12,999", "1–2 days • Paint correction + 9H ceramic / graphene"]
+        name: "Hatchback",
+        dull: ["Signature Machine Gloss Polish", "₹1,499 – ₹2,199", "2–3 hrs • Deep mirror gloss & light swirl reduction"],
+        scratch: ["Multi-Stage Bosch Rubbing & Scratch Correction", "₹2,199 – ₹3,299", "3–4 hrs • Heavy oxidation, haze & fine scratch leveling"],
+        cabin: ["Interior Deep Cleaning / Headlight Restoration", "₹1,199 – ₹1,799", "2–3 hrs • Full vacuum, seats, carpet, dashboard (Headlights from ₹699)"],
+        shield: ["9H Ceramic / Graphene Coating Package", "₹7,999 – ₹12,999", "1–2 days • Paint correction + hydrophobic 9H/Graphene shield"]
       },
       sedan: {
-        label: "Sedan",
-        polish: ["₹1,799 – ₹2,599", "2.5–3.5 hrs • Deep gloss machine polish"],
-        rubbing: ["₹2,599 – ₹3,899", "3.5–4.5 hrs • Multi-stage Bosch rubbing & scratch reduction"],
-        interior: ["₹1,399 – ₹1,999", "2.5–3.5 hrs • Full cabin deep cleaning & conditioning"],
-        headlight: ["₹799 – ₹1,199", "45–60 mins • Both headlights restored to clear beam"],
-        ceramic: ["₹9,499 – ₹14,999", "1–2 days • Paint correction + 9H ceramic / graphene"]
+        name: "Sedan",
+        dull: ["Signature Machine Gloss Polish", "₹1,799 – ₹2,599", "2.5–3.5 hrs • Deep showroom gloss & swirl reduction"],
+        scratch: ["Multi-Stage Bosch Rubbing & Scratch Correction", "₹2,599 – ₹3,899", "3.5–4.5 hrs • Clear-coat safe paint correction across all panels"],
+        cabin: ["Interior Deep Cleaning / Headlight Restoration", "₹1,399 – ₹1,999", "2.5–3.5 hrs • Full cabin extraction + matte finish (Headlights from ₹799)"],
+        shield: ["9H Ceramic / Graphene Coating Package", "₹9,499 – ₹14,999", "1–2 days • Multi-stage prep + hydrophobic mirror shield"]
       },
       suv: {
-        label: "SUV / 7-Seater",
-        polish: ["₹2,199 – ₹3,199", "3–4 hrs • Deep gloss machine polish"],
-        rubbing: ["₹3,199 – ₹4,699", "4–5 hrs • Multi-stage Bosch rubbing & scratch reduction"],
-        interior: ["₹1,699 – ₹2,499", "3–4 hrs • 3-row cabin deep cleaning & conditioning"],
-        headlight: ["₹899 – ₹1,299", "45–60 mins • Both headlights restored to clear beam"],
-        ceramic: ["₹11,499 – ₹17,999", "2 days • Paint correction + 9H ceramic / graphene"]
+        name: "SUV / 7-Seater",
+        dull: ["Signature Machine Gloss Polish", "₹2,199 – ₹3,199", "3–4 hrs • Full-body machine gloss & swirl reduction"],
+        scratch: ["Multi-Stage Bosch Rubbing & Scratch Correction", "₹3,199 – ₹4,699", "4–5 hrs • Full 3-row body oxidation & scratch correction"],
+        cabin: ["3-Row Interior Deep Cleaning / Headlights", "₹1,699 – ₹2,499", "3–4 hrs • Complete 3-row cabin detailing (Headlights from ₹899)"],
+        shield: ["9H Ceramic / Graphene Coating Package", "₹11,499 – ₹17,999", "2 days • Full correction + long-term UV & hydrophobic coating"]
       }
     };
-    const SVC_LABELS = {
-      polish: "Machine Polishing & Gloss",
-      rubbing: "Rubbing & Scratch Removal",
-      interior: "Interior Deep Cleaning",
-      headlight: "Headlight Restoration",
-      ceramic: "9H Ceramic / Graphene"
-    };
-    let curVeh = "bike", curSvc = "polish";
-    function updateQuote() {
-      const v = RATES[curVeh];
-      const [price, note] = v[curSvc];
-      const svcName = SVC_LABELS[curSvc];
-      document.getElementById("q-title").textContent = `${v.label} • ${svcName}`;
+
+    let selVeh = "bike", selCond = "dull";
+    function renderQuote() {
+      const v = MATRIX[selVeh];
+      const [pkg, price, meta] = v[selCond];
+      document.getElementById("q-pkg").textContent = `${v.name} • ${pkg}`;
       document.getElementById("q-price").textContent = price;
-      document.getElementById("q-note").textContent = `${note} • Final quote confirmed on 2-min free inspection`;
-      const msg = encodeURIComponent(`Hi Drive & Shine, I want to check a slot for ${v.label} - ${svcName} (Est. ${price}).`);
-      document.getElementById("q-wa-btn").href = `https://wa.me/916292070697?text=${msg}`;
+      document.getElementById("q-meta").textContent = `${meta} • Final quote confirmed on free 2-min check.`;
+      const msg = encodeURIComponent(`Hi Drive & Shine, I want to book ${v.name} - ${pkg} (Est. ${price}) at Balitikuri.`);
+      document.getElementById("q-wa").href = `https://wa.me/916292070697?text=${msg}`;
     }
-    document.querySelectorAll("#veh-grid .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#veh-grid .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        curVeh = btn.dataset.veh;
-        updateQuote();
+
+    document.querySelectorAll("#veh-row .pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#veh-row .pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        selVeh = b.dataset.veh;
+        renderQuote();
       });
     });
-    document.querySelectorAll("#svc-grid .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#svc-grid .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        curSvc = btn.dataset.svc;
-        updateQuote();
+    document.querySelectorAll("#cond-row .pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#cond-row .pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        selCond = b.dataset.cond;
+        renderQuote();
       });
     });
-    updateQuote();
+    renderQuote();
   </script>
 </body>
 </html>
